@@ -11,6 +11,8 @@ const adHosts = adsOn
   ? [
       'https://pagead2.googlesyndication.com',
       'https://*.googlesyndication.com',
+      'https://googleads.g.doubleclick.net',
+      'https://adservice.google.com',
       'https://*.doubleclick.net',
       'https://*.google.com',
       'https://*.googleadservices.com',
@@ -47,8 +49,9 @@ const securityHeaders = [
   { key: 'X-Content-Type-Options', value: 'nosniff' },
   { key: 'X-Frame-Options', value: 'DENY' },
   { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
-  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains' },
-  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin' },
+  { key: 'Strict-Transport-Security', value: 'max-age=63072000; includeSubDomains; preload' },
+  // allow-popups: ad clicks and Google's consent/ad-choices links open new windows.
+  { key: 'Cross-Origin-Opener-Policy', value: 'same-origin-allow-popups' },
   {
     key: 'Permissions-Policy',
     value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()',
