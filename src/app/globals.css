@@ -1795,3 +1795,16 @@ input[type='range']:focus-visible::-moz-range-thumb {
     scroll-behavior: auto !important;
   }
 }
+
+.link-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.link-button:hover {
+  text-decoration: underline;
+}

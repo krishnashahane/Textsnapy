@@ -9,7 +9,7 @@ export const site = {
   description:
     'Free browser-based text match-cut generator. Type a line, lock a focal word in place and export a cinematic kinetic-typography video for Reels, Shorts and TikTok. No sign-up, nothing uploaded.',
   contactEmail: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || 'developerkrishna17@gmail.com',
-  legalUpdated: '22 November 2026',
+  legalUpdated: '15 December 2026',
   /** Bump when page content changes; feeds sitemap lastmod. */
   contentUpdated: '2026-12-15',
 } as const

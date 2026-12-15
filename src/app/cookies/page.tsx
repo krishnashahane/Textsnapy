@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import LegalPage from '@/components/LegalPage'
+import PrivacySettingsButton from '@/components/PrivacySettingsButton'
 import { pageMeta } from '@/lib/meta'
 
 export const metadata = pageMeta({
@@ -49,7 +50,16 @@ export default function CookiesPage() {
       <p>
         The site uses Google AdSense. Google and its partners may set third-party cookies to serve, measure and (where you
         consent) personalise ads, and to prevent fraud. In the EEA, UK and Switzerland, a consent message will ask for your choice before these are used,
-        and you can change your choice at any time from the link the message provides. More detail is in the{' '}
+        and you can change your choice at any time with <PrivacySettingsButton /> in the site footer. You can opt out of
+        personalised ads at{' '}
+        <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">
+          Google Ad Settings
+        </a>
+        , and read how Google uses this data in{' '}
+        <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">
+          How Google uses information from sites that use its services
+        </a>
+        . More detail is in the{' '}
         <Link href="/privacy">Privacy Policy</Link>.
       </p>
       <h2>Controlling storage</h2>

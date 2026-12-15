@@ -28,6 +28,16 @@ export default function ContactPage() {
         For questions about the <Link href="/privacy">privacy policy</Link>, data requests, or to report content or a copyright concern,
         email the same address with “Privacy” or “Legal” in the subject line.
       </p>
+      <h2>Feature requests and feedback</h2>
+      <p>
+        Ideas for new styles, fonts, export options or guides are always welcome. It helps to describe what you are trying to
+        make and where you’ll post it – the best features have come from creators explaining a real video they wanted to build.
+      </p>
+      <h2>Business and advertising enquiries</h2>
+      <p>
+        TextSnapy does not sell sponsored posts or links, and advertising on the site is handled entirely by Google AdSense. For
+        other partnership questions, email the address above with “Business” in the subject line.
+      </p>
       <h2>Response times</h2>
       <p>TextSnapy is run independently, so replies can take a few days. Every message is read.</p>
     </LegalPage>
