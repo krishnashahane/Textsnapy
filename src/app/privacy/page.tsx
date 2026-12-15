@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import LegalPage from '@/components/LegalPage'
+import PrivacySettingsButton from '@/components/PrivacySettingsButton'
 import { pageMeta } from '@/lib/meta'
 import { site } from '@/lib/site'
 
@@ -20,11 +21,17 @@ export default function PrivacyPage() {
         contact <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
       </p>
 
+      <h2>Who we are</h2>
+      <p>
+        TextSnapy (www.textsnapy.com) is an independent website run by its developer, who is responsible for the processing
+        described here. You can reach us at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+      </p>
+
       <h2>1. Content you create</h2>
       <p>
         Text, focal words and settings you enter in the editor are used by JavaScript running in your browser to draw frames and
         encode your video. They are not transmitted to us or to any third party. Exported videos are created on your device and
-        saved wherever you choose.
+        saved wherever you choose. The site has no upload feature, no user accounts and no server-side rendering of videos.
       </p>
       <p>
         <strong>Shareable links.</strong> If you click “Copy shareable link”, your text and settings are encoded into that URL.
@@ -64,20 +71,33 @@ export default function PrivacyPage() {
         Global Privacy Control signal.
       </p>
 
-      <h2>5. Advertising</h2>
+      <h2>5. Advertising and Google cookies</h2>
       <p>
-        The site uses Google AdSense to display ads. Third-party vendors, including Google, use cookies to serve ads based on your
-        prior visits to this website or other websites. Google’s use of advertising cookies enables it and its partners to serve
-        ads to you based on your visits to this and other sites on the Internet, and to measure ads and prevent fraud. You can
-        learn more in{' '}
+        The site uses Google AdSense to display ads on its articles and guides. Third-party vendors, including Google, use
+        cookies to serve ads based on your prior visits to this website or other websites. Google’s use of advertising cookies
+        (including the DoubleClick cookie) enables it and its partners to serve ads to you based on your visits to this and other
+        sites on the Internet, and to measure ads and prevent fraud. Ad requests sent by your browser to Google include
+        information such as your IP address, browser type and the page you are viewing; they never include the text you type in
+        the editor.
+      </p>
+      <p>
+        You can learn more in{' '}
         <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">
-          how Google uses information from sites that use its services
+          How Google uses information from sites or apps that use its services
         </a>{' '}
-        and manage personalised ads at{' '}
+        and in{' '}
+        <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">
+          Google’s Privacy Policy
+        </a>
+        .
+      </p>
+      <h3 id="your-choices">Your choices</h3>
+      <p>
+        You can opt out of personalised advertising by visiting{' '}
         <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">
           Google Ad Settings
-        </a>
-        . You can also opt out of some third-party vendors’ use of cookies for personalised advertising at{' '}
+        </a>{' '}
+        (adssettings.google.com). If you opt out, you will still see ads, but they will not be based on your interests. You can also opt out of some third-party vendors’ use of cookies for personalised advertising at{' '}
         <a href="https://optout.aboutads.info" rel="noopener noreferrer" target="_blank">
           aboutads.info
         </a>{' '}
@@ -85,8 +105,14 @@ export default function PrivacyPage() {
         <a href="https://www.youronlinechoices.eu" rel="noopener noreferrer" target="_blank">
           youronlinechoices.eu
         </a>
-        . Visitors in the European Economic Area, the United Kingdom and Switzerland will be asked for consent through a
-        Google-certified consent message before personalised ads or non-essential cookies are used.
+        .
+      </p>
+      <p>
+        Visitors in the European Economic Area, the United Kingdom and Switzerland are asked for consent through Google’s
+        consent message, a Google-certified consent management platform that supports the IAB Transparency and Consent
+        Framework, before personalised ads or advertising cookies are used. You can change or withdraw your choice at any time
+        with <PrivacySettingsButton /> in the footer of every page. Blocking third-party cookies in your browser also prevents
+        advertising cookies; the editor keeps working either way.
       </p>
 
       <h2>6. Email</h2>
@@ -115,10 +141,24 @@ export default function PrivacyPage() {
         transmission or storage is perfectly secure, but keeping your content on your own device removes most of the risk.
       </p>
 
-      <h2>10. Changes</h2>
+      <h2>10. International transfers and retention</h2>
+      <p>
+        Our hosting provider and Google may process technical data in countries other than your own, including the United
+        States, under their own safeguards such as standard contractual clauses. We do not keep personal data ourselves except
+        emails you send us, which we delete when they are no longer needed to answer you.
+      </p>
+
+      <h2>11. Changes</h2>
       <p>
         We’ll update this page if our practices change, and revise the date at the top. Significant changes will be noted on the
         site.
+      </p>
+
+      <h2>12. Contact</h2>
+      <p>
+        Questions about this policy or requests about your data: <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
+        Please put “Privacy” in the subject line. See also the <Link href="/cookies">Cookie Policy</Link> and{' '}
+        <Link href="/contact">contact page</Link>.
       </p>
     </LegalPage>
   )

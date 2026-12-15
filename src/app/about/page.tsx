@@ -24,6 +24,30 @@ export default function AboutPage() {
         the pixel. Many online generators that automate it ask for an account, upload your text to a server or lock exports
         behind a watermark. TextSnapy was built to be the opposite – open the page, type, export.
       </p>
+      <h2>Who runs it</h2>
+      <p>
+        TextSnapy is designed, written and maintained by an independent developer who makes short-form video and got tired of
+        aligning text layers by hand. There is no company behind it and no investors to answer to, which is why the priorities are
+        simple: the tool should be fast, private and free to use. Every template, guide and line of copy on the site was written
+        for TextSnapy.
+      </p>
+      <h2>What you’ll find here</h2>
+      <ul>
+        <li>
+          <Link href="/create">The editor</Link> – type a line, lock a word, choose one of fifteen styles and export an HD video.
+        </li>
+        <li>
+          <Link href="/templates">Templates</Link> and <Link href="/examples">examples</Link> – every style in motion, with
+          before-and-after demos you can remix.
+        </li>
+        <li>
+          <Link href="/guides">Guides</Link> – practical, tested articles on making, pacing and posting text match cuts.
+        </li>
+        <li>
+          Tool pages for specific jobs, such as the <Link href="/newspaper-text-effect">newspaper text effect</Link> and{' '}
+          <Link href="/text-effect-for-shorts">text effects for Shorts</Link>.
+        </li>
+      </ul>
       <h2>How it’s built</h2>
       <p>
         Everything runs in your browser. Frames are drawn with the Canvas API, encoded with the WebCodecs API and packaged into a
@@ -37,12 +61,20 @@ export default function AboutPage() {
         never disguised as buttons or editor controls, and the tool stays fully usable with an ad blocker. If optional paid features are ever introduced, the core generator will
         stay free.
       </p>
+      <h2>How guides are written</h2>
+      <p>
+        Guides are written from hands-on use of the editor and checked against each platform’s current upload behaviour. Where
+        a platform’s rules or specifications matter, we point you to its own help pages rather than repeating details that change.
+        When the tool changes, the guides are updated with it, and the date on the sitemap reflects the latest revision. If you
+        spot an error, please tell us – corrections are made quickly.
+      </p>
       <h2>Principles</h2>
       <ul>
         <li>No account required, ever, for making and exporting videos.</li>
         <li>Your text stays on your device.</li>
         <li>No dark patterns: the credit on exports is optional and clearly switchable.</li>
         <li>Original templates and copy – nothing copied from other tools.</li>
+        <li>Accessible by default: keyboard-friendly controls, readable contrast and reduced motion respected in previews.</li>
       </ul>
       <h2>Contact</h2>
       <p>

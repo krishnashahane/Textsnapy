@@ -3,6 +3,7 @@ import { TOOLS } from '@/content/tools'
 import { GUIDES } from '@/content/guides'
 import { site } from '@/lib/site'
 import { LogoMark } from './Logo'
+import PrivacySettingsButton from './PrivacySettingsButton'
 
 const groups = [
   { title: 'Tools', links: TOOLS.map((t) => ({ href: `/${t.slug}`, label: t.short })) },
@@ -47,6 +48,11 @@ export default function SiteFooter() {
                   <Link href={l.href}>{l.label}</Link>
                 </li>
               ))}
+              {g.title === 'TextSnapy' && (
+                <li>
+                  <PrivacySettingsButton />
+                </li>
+              )}
             </ul>
           </nav>
         ))}
