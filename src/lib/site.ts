@@ -11,7 +11,7 @@ export const site = {
   contactEmail: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || 'developerkrishna17@gmail.com',
   legalUpdated: '22 November 2026',
   /** Bump when page content changes; feeds sitemap lastmod. */
-  contentUpdated: '2026-11-22',
+  contentUpdated: '2026-12-15',
 } as const
 
 export const absoluteUrl = (path = '/') => `${site.url}${path === '/' ? '' : path}`

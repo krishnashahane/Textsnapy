@@ -7,6 +7,7 @@ import CtaBand from '@/components/CtaBand'
 import EditorLoader from '@/components/EditorLoader'
 import Faq from '@/components/Faq'
 import { GUIDES } from '@/content/guides'
+import { TOOL_MORE } from '@/content/more'
 import { TOOL_MAP, TOOLS } from '@/content/tools'
 import { pageMeta } from '@/lib/meta'
 
@@ -38,7 +39,7 @@ export default async function ToolPage({ params }: PageProps<'/[tool]'>) {
         <EditorLoader initialTemplate={t.template} headingLevel={2} />
         <div className="article-layout section">
           <article className="prose">
-            {t.sections.map((s) => (
+            {[...t.sections, ...(TOOL_MORE[t.slug] ?? [])].map((s) => (
               <section key={s.h}>
                 <h2>{s.h}</h2>
                 {s.body}

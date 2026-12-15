@@ -6,6 +6,7 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import CtaBand from '@/components/CtaBand'
 import JsonLd from '@/components/JsonLd'
 import { GUIDE_MAP, GUIDES } from '@/content/guides'
+import { GUIDE_MORE } from '@/content/more'
 import { pageMeta } from '@/lib/meta'
 import { absoluteUrl, site } from '@/lib/site'
 
@@ -38,7 +39,7 @@ export default async function GuidePage({ params }: PageProps<'/guides/[slug]'>)
           headline: g.title,
           description: g.description,
           datePublished: g.published,
-          dateModified: g.published,
+          dateModified: site.contentUpdated,
           mainEntityOfPage: absoluteUrl(`/guides/${g.slug}`),
           author: { '@type': 'Organization', name: site.name, url: absoluteUrl('/') },
           publisher: { '@type': 'Organization', name: site.name, url: absoluteUrl('/') },
@@ -60,6 +61,12 @@ export default async function GuidePage({ params }: PageProps<'/guides/[slug]'>)
             </p>
           </header>
           {g.body}
+          {(GUIDE_MORE[g.slug] ?? []).map((s) => (
+            <section key={s.h}>
+              <h2>{s.h}</h2>
+              {s.body}
+            </section>
+          ))}
           <AdSlot name="article" />
         </article>
         {next && next !== g && (
