@@ -1,3 +1,4 @@
+import AdSenseLoader from '@/components/AdSenseLoader'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import AdSlot from '@/components/AdSlot'
@@ -27,6 +28,7 @@ export default async function ToolPage({ params }: PageProps<'/[tool]'>) {
   const related = TOOLS.filter((x) => x.slug !== t.slug).slice(0, 4)
   return (
     <>
+      <AdSenseLoader />
       <div className="container page">
         <Breadcrumbs items={[{ href: `/${t.slug}`, label: t.short }]} />
         <header className="page-head">

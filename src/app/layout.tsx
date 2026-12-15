@@ -29,7 +29,6 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
-      <head>{adsenseSrc && <script async src={adsenseSrc} crossOrigin="anonymous" />}</head>
       <body>
         <a href="#main" className="skip-link">
           Skip to content
