@@ -44,13 +44,18 @@ npm run dev                  # http://localhost:3000
 ```
 src/
 ├── app/          Routes: home, /create, /templates, /examples, /guides, /faq,
-│                 tool landing pages, legal pages, sitemap, robots, ads.txt
+│                 tool landing pages, legal pages, sitemap, robots
 ├── components/   Shared UI (header, footer, ad slot, analytics, JSON-LD)
 ├── content/      Copy for tools, guides, examples and FAQ
 ├── editor/       Editor UI and state hook
 ├── engine/       Rendering, templates, audio, share-link state and video export
 └── lib/          Site config, metadata, fonts, analytics and ads helpers
 ```
+
+## Ads
+
+- `public/ads.txt` is a static file served on both `textsnapy.com` and `www` (the apex redirect exempts it). Update it if the publisher ID changes.
+- The AdSense loader is rendered only by content pages (`AdSenseLoader`), never on the 404 page, `/create` or legal pages.
 
 ## Configuration
 
@@ -62,7 +67,7 @@ All settings are optional environment variables (see [`.env.example`](.env.examp
 | `NEXT_PUBLIC_CONTACT_EMAIL`                | Contact address shown on Contact, About and legal pages        |
 | `NEXT_PUBLIC_ANALYTICS_PROVIDER`           | `umami` or `plausible` (empty disables)                        |
 | `NEXT_PUBLIC_ANALYTICS_SRC` / `_ID`        | Script URL and site ID for that provider                       |
-| `NEXT_PUBLIC_ADSENSE_CLIENT`               | AdSense publisher ID (`ca-pub-…`); enables loader and ads.txt  |
+| `NEXT_PUBLIC_ADSENSE_CLIENT`               | Overrides the AdSense publisher ID built into `src/lib/ads.ts` |
 | `NEXT_PUBLIC_ADS_ENABLED`                  | `true` to render manual ad slots                               |
 | `NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE`         | Slot ID for the in-article ad unit                             |
 
