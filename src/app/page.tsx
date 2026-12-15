@@ -6,6 +6,7 @@ import Faq from '@/components/Faq'
 import JsonLd from '@/components/JsonLd'
 import TemplateGrid from '@/components/TemplateGrid'
 import { HOME_FAQ } from '@/content/faq'
+import { HOME_TIPS } from '@/content/more'
 import { TOOLS } from '@/content/tools'
 import { pageMeta } from '@/lib/meta'
 import { absoluteUrl, site } from '@/lib/site'
@@ -115,6 +116,26 @@ export default function Home() {
               </li>
             ))}
           </ol>
+        </div>
+      </section>
+
+      <section className="section section--rule" aria-labelledby="tips-h">
+        <div className="container">
+          <div className="section__head">
+            <h2 id="tips-h">Four habits of match cuts that land</h2>
+            <p>
+              The effect is simple; doing it well comes down to a few choices. These are the ones that make the biggest difference.
+              The <Link href="/guides/how-to-make-a-text-match-cut">step-by-step tutorial</Link> goes deeper.
+            </p>
+          </div>
+          <dl className="uses uses--grid">
+            {HOME_TIPS.map((t) => (
+              <div key={t.h}>
+                <dt>{t.h}</dt>
+                <dd>{t.p}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

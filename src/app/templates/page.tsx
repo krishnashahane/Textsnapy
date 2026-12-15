@@ -37,6 +37,43 @@ export default function TemplatesPage() {
             than Finance; a gentle product launch might suit Aesthetic better than Luxury. When in doubt, Minimal never fights with
             your content.
           </p>
+          <h2>What you can change in every style</h2>
+          <ul>
+            <li>
+              <strong>Type:</strong> ten open-licensed typefaces, from typewriter and monospace to condensed display faces and
+              classic serifs, plus size, weight, letter spacing, line height and case.
+            </li>
+            <li>
+              <strong>Colour:</strong> background, text, accent and focal-word colours, with an optional colour cycle on each cut.
+            </li>
+            <li>
+              <strong>Layout:</strong> full page, newspaper columns or social captions, on a solid, paper, vignette or grain
+              background.
+            </li>
+            <li>
+              <strong>Highlight:</strong> marker, box, underline, ink, inverted or none, so the focal word can be loud or subtle.
+            </li>
+            <li>
+              <strong>Motion:</strong> cuts per second, duration, zoom, blur and a hard cut, flash, punch, shake or dip transition.
+            </li>
+            <li>
+              <strong>Sound:</strong> a tick, click, thump or typewriter sound on every cut, generated in your browser, or none.
+            </li>
+          </ul>
+          <h2>Styles grouped by mood</h2>
+          <p>
+            <strong>Serious and researched:</strong> Documentary, Newspaper and Mystery use paper, type and slow pacing to suggest
+            evidence. <strong>Urgent and current:</strong> Breaking news, Finance and Sports use bold type, strong colour and quicker
+            cuts. <strong>Polished and premium:</strong> Luxury, Cinematic and Dramatic slow everything down and lean on serif type and
+            dark backgrounds. <strong>Playful and social:</strong> Meme, Gaming, Social captions and Aesthetic borrow from the visual
+            language of the feed. <strong>Neutral:</strong> Minimal stays out of the way and suits almost any subject.
+          </p>
+          <h2>Original by design</h2>
+          <p>
+            Every style was designed for TextSnapy. None imitates the masthead, logo or layout of a real publication, broadcaster or
+            brand, and the filler copy behind your words is written for each style rather than copied from real articles. That keeps
+            your videos clear of anyone else’s trademarks, and it’s worth keeping in mind when you customise a style yourself.
+          </p>
         </section>
       </div>
     </>

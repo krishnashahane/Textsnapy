@@ -4,6 +4,7 @@ import Breadcrumbs from '@/components/Breadcrumbs'
 import CtaBand from '@/components/CtaBand'
 import TemplatePoster from '@/components/TemplatePoster'
 import { EXAMPLES } from '@/content/examples'
+import { EXAMPLES_MORE } from '@/content/more'
 import { encodeShare } from '@/engine/state'
 import { getTemplate, templateSettings } from '@/engine/templates'
 import { pageMeta } from '@/lib/meta'
@@ -64,6 +65,14 @@ export default function ExamplesPage() {
             )
           })}
         </ol>
+        <article className="prose narrow section">
+          {EXAMPLES_MORE.map((s) => (
+            <section key={s.h}>
+              <h2>{s.h}</h2>
+              {s.body}
+            </section>
+          ))}
+        </article>
       </div>
       <CtaBand title="Got a line of your own?" body="Every example above started as one sentence. Yours can too." />
     </>

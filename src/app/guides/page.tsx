@@ -35,6 +35,21 @@ export default function GuidesPage() {
             </li>
           ))}
         </ol>
+        <section className="prose section">
+          <h2>Where to start</h2>
+          <p>
+            New to the effect? Begin with <Link href="/guides/what-is-a-text-match-cut">what a text match cut is</Link>, then follow
+            the <Link href="/guides/how-to-make-a-text-match-cut">step-by-step tutorial</Link> to make your first one. If you already
+            know the basics, the <Link href="/guides/text-match-cut-ideas">ideas guide</Link> and the{' '}
+            <Link href="/guides/reels-shorts-tiktok-workflow">posting workflow</Link> are the most practical next reads. The{' '}
+            <Link href="/guides/how-text-match-cuts-work">technical explainer</Link> is for anyone curious about how a browser renders
+            and encodes video without uploading anything.
+          </p>
+          <p>
+            Every guide is written from hands-on use of the editor and is updated when the tool changes. If something is unclear or
+            out of date, <Link href="/contact">let us know</Link>.
+          </p>
+        </section>
       </div>
     </>
   )

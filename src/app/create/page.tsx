@@ -51,8 +51,8 @@ export default function CreatePage() {
           export.
         </p>
         <p>
-          For platform-specific upload tips, see the <Link href="/guides/reels-shorts-tiktok-workflow">posting workflow guide</Link>
-          , or browse the <Link href="/examples">examples</Link> for settings that work.
+          For platform-specific upload tips, see the{' '}
+          <Link href="/guides/reels-shorts-tiktok-workflow">posting workflow guide</Link>, or browse the <Link href="/examples">examples</Link> for settings that work.
         </p>
       </section>
     </div>
