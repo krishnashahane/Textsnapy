@@ -1,3 +1,4 @@
+import AdSenseLoader from '@/components/AdSenseLoader'
 import Link from 'next/link'
 import LegalPage from '@/components/LegalPage'
 import { pageMeta } from '@/lib/meta'
@@ -12,6 +13,7 @@ export const metadata = pageMeta({
 export default function AboutPage() {
   return (
     <LegalPage title="About TextSnapy" path="/about" updated={false}>
+      <AdSenseLoader />
       <p className="lede">
         TextSnapy is a small, independent web tool for making text match-cut videos. It does one effect, and tries to do it
         properly.

@@ -1,3 +1,4 @@
+import AdSenseLoader from '@/components/AdSenseLoader'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import Faq from '@/components/Faq'
 import JsonLd from '@/components/JsonLd'
@@ -13,6 +14,7 @@ export const metadata = pageMeta({
 export default function FaqPage() {
   return (
     <>
+      <AdSenseLoader />
       <JsonLd
         data={{
           '@context': 'https://schema.org',

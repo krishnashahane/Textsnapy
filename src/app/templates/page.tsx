@@ -1,3 +1,4 @@
+import AdSenseLoader from '@/components/AdSenseLoader'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import TemplateGrid from '@/components/TemplateGrid'
 import { pageMeta } from '@/lib/meta'
@@ -12,6 +13,7 @@ export const metadata = pageMeta({
 export default function TemplatesPage() {
   return (
     <>
+      <AdSenseLoader />
       <div className="container page">
         <Breadcrumbs items={[{ href: '/templates', label: 'Templates' }]} />
         <header className="page-head">

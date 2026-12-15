@@ -1,3 +1,4 @@
+import AdSenseLoader from '@/components/AdSenseLoader'
 import Link from 'next/link'
 import CtaBand from '@/components/CtaBand'
 import EditorLoader from '@/components/EditorLoader'
@@ -33,6 +34,7 @@ const uses = [
 export default function Home() {
   return (
     <>
+      <AdSenseLoader />
       <JsonLd
         data={{
           '@context': 'https://schema.org',

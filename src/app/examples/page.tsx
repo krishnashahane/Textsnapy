@@ -1,3 +1,4 @@
+import AdSenseLoader from '@/components/AdSenseLoader'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import CtaBand from '@/components/CtaBand'
@@ -17,6 +18,7 @@ export const metadata = pageMeta({
 export default function ExamplesPage() {
   return (
     <>
+      <AdSenseLoader />
       <div className="container page">
         <Breadcrumbs items={[{ href: '/examples', label: 'Examples' }]} />
         <header className="page-head">

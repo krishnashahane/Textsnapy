@@ -1,3 +1,4 @@
+import AdSenseLoader from '@/components/AdSenseLoader'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import AdSlot from '@/components/AdSlot'
@@ -29,6 +30,7 @@ export default async function GuidePage({ params }: PageProps<'/guides/[slug]'>)
   const next = GUIDES[(i + 1) % GUIDES.length]
   return (
     <>
+      <AdSenseLoader />
       <JsonLd
         data={{
           '@context': 'https://schema.org',

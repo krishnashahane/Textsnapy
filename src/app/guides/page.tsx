@@ -1,3 +1,4 @@
+import AdSenseLoader from '@/components/AdSenseLoader'
 import Link from 'next/link'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import { GUIDES } from '@/content/guides'
@@ -13,6 +14,7 @@ export const metadata = pageMeta({
 export default function GuidesPage() {
   return (
     <>
+      <AdSenseLoader />
       <div className="container page narrow">
         <Breadcrumbs items={[{ href: '/guides', label: 'Guides' }]} />
         <header className="page-head">
