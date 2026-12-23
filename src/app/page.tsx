@@ -3,6 +3,7 @@ import Link from 'next/link'
 import CtaBand from '@/components/CtaBand'
 import EditorLoader from '@/components/EditorLoader'
 import Faq from '@/components/Faq'
+import HeroStage from '@/components/HeroStage'
 import JsonLd from '@/components/JsonLd'
 import TemplateGrid from '@/components/TemplateGrid'
 import { HOME_FAQ } from '@/content/faq'
@@ -39,25 +40,28 @@ export default function Home() {
       <AdSenseLoader />
       <JsonLd data={{ '@context': 'https://schema.org', '@graph': [websiteSchema, organizationSchema, appSchema] }} />
       <section className="hero">
-        <div className="container hero__inner">
-          <p className="hero__eyebrow">TextSnapy – the free text match cut generator</p>
-          <h1 className="hero__title">
-            One word holds still.
-            <br />
-            <em>Everything else cuts.</em>
-          </h1>
-          <p className="hero__lede">
-            {site.tagline} Type a line, lock the word that matters and export an HD video for Reels, Shorts or TikTok – no account,
-            nothing uploaded.
-          </p>
-          <div className="hero__cta">
-            <a href="#editor" className="btn btn--primary btn--lg">
-              Start creating
-            </a>
-            <Link href="/examples" className="btn btn--ghost btn--lg">
-              See examples
-            </Link>
+        <div className="container hero__grid">
+          <div className="hero__inner">
+            <p className="hero__eyebrow">TextSnapy – the free text match cut generator</p>
+            <h1 className="hero__title">
+              One word holds still.
+              <br />
+              <em>Everything else cuts.</em>
+            </h1>
+            <p className="hero__lede">
+              {site.tagline} Type a line, lock the word that matters and export an HD video for Reels, Shorts or TikTok – no account,
+              nothing uploaded.
+            </p>
+            <div className="hero__cta">
+              <a href="#editor" className="btn btn--primary btn--lg">
+                Start creating
+              </a>
+              <Link href="/examples" className="btn btn--ghost btn--lg">
+                See examples
+              </Link>
+            </div>
           </div>
+          <HeroStage />
         </div>
       </section>
 
