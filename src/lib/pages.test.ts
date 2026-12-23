@@ -60,7 +60,9 @@ describe('proxy', () => {
     const [a, b] = [run('/'), run('/')].map((r) => r.headers.get(REPORT)!)
     expect(a).toMatch(/script-src 'nonce-[A-Za-z0-9+/=]{40,}'/)
     expect(a).not.toBe(b)
-    expect(run('/').headers.get('content-security-policy')).toBeNull()
+    // Scripts are enforced by the allowlist, not the nonce: enforcing the strict policy is a separate decision.
+    expect(run('/').headers.get('content-security-policy')).toContain("frame-ancestors 'none'")
+    expect(run('/').headers.get('content-security-policy')).toMatch(/script-src-elem 'self' 'unsafe-inline' (?!.*nonce-).*googlesyndication/)
   })
   it('leaves ad-free pages and files alone', () => {
     for (const p of ['/create?s=abc', '/privacy', '/ads.txt']) {

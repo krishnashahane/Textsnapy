@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from 'next/server'
-import { strictAdCsp } from '@/lib/csp'
+import { csp, strictAdCsp } from '@/lib/csp'
 import { FILES, getPage } from '@/lib/pages'
 
 /**
@@ -16,13 +16,14 @@ export function proxy(req: NextRequest) {
   if (!page.ads) return NextResponse.next()
 
   const nonce = btoa(crypto.randomUUID())
-  const csp = strictAdCsp(nonce)
+  const enforced = csp(nonce)
   const headers = new Headers(req.headers)
   headers.set('x-nonce', nonce)
-  // Next.js reads the nonce from this request header and adds it to its own scripts.
-  headers.set('content-security-policy-report-only', csp)
+  // Next.js reads the nonce from this request header and adds it to its own scripts. The browser never sees it.
+  headers.set('content-security-policy', enforced)
   const res = NextResponse.next({ request: { headers } })
-  res.headers.set('Content-Security-Policy-Report-Only', csp)
+  res.headers.set('Content-Security-Policy', enforced)
+  res.headers.set('Content-Security-Policy-Report-Only', strictAdCsp(nonce))
   return res
 }
 
