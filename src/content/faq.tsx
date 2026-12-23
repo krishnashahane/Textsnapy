@@ -8,6 +8,10 @@ export const FAQ: { q: string; a: string }[] = [
     a: 'TextSnapy is a free, browser-based tool for making text match-cut videos – short clips where one word stays perfectly still while the text around it changes several times a second.',
   },
   {
+    q: 'Who created TextSnapy?',
+    a: 'TextSnapy was created by Krishna Shahane, an independent developer who designs, writes and maintains the site.',
+  },
+  {
     q: 'Do I need an account?',
     a: 'No. There is no sign-up, login or email capture. Open the editor and start typing.',
   },
@@ -56,8 +60,8 @@ export const FAQ: { q: string; a: string }[] = [
 export const FAQ_ITEMS: QA[] = FAQ.map(({ q, a }) => ({ q, a: <p>{a}</p> }))
 
 export const HOME_FAQ: QA[] = [
-  ...FAQ_ITEMS.slice(1, 5),
-  FAQ_ITEMS[5] as QA,
+  ...FAQ_ITEMS.slice(0, 1),
+  ...FAQ_ITEMS.slice(2, 7),
   {
     q: 'Where can I learn more?',
     a: (
