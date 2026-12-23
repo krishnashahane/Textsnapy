@@ -1,12 +1,15 @@
 import AdSenseLoader from '@/components/AdSenseLoader'
 import Link from 'next/link'
+import CreatorLinks from '@/components/CreatorLinks'
+import JsonLd from '@/components/JsonLd'
 import LegalPage from '@/components/LegalPage'
 import { pageMeta } from '@/lib/meta'
-import { site } from '@/lib/site'
+import { organizationSchema } from '@/lib/schema'
+import { absoluteUrl, creator, site } from '@/lib/site'
 
 export const metadata = pageMeta({
   title: 'About TextSnapy',
-  description: 'Why TextSnapy exists, how it is built, how it is funded and who to contact.',
+  description: 'TextSnapy is a free text match cut generator created by Krishna Shahane. Why it exists, how it is built, how it is funded and who to contact.',
   path: '/about',
 })
 
@@ -14,6 +17,9 @@ export default function AboutPage() {
   return (
     <LegalPage title="About TextSnapy" path="/about" updated={false}>
       <AdSenseLoader />
+      <JsonLd
+        data={{ '@context': 'https://schema.org', '@type': 'AboutPage', name: 'About TextSnapy', url: absoluteUrl('/about'), mainEntity: organizationSchema }}
+      />
       <p className="lede">
         TextSnapy is a small, independent web tool for making text match-cut videos. It does one effect, and tries to do it
         properly.
@@ -24,13 +30,15 @@ export default function AboutPage() {
         the pixel. Many online generators that automate it ask for an account, upload your text to a server or lock exports
         behind a watermark. TextSnapy was built to be the opposite – open the page, type, export.
       </p>
-      <h2>Who runs it</h2>
+      <h2>Who created TextSnapy</h2>
       <p>
-        TextSnapy is designed, written and maintained by an independent developer who makes short-form video and got tired of
-        aligning text layers by hand. There is no company behind it and no investors to answer to, which is why the priorities are
+        TextSnapy was created by <strong>{creator.name}</strong>, an independent developer who designs, writes and maintains it
+        after getting tired of aligning text layers by hand. There is no company behind it and no investors to answer to, which is why the priorities are
         simple: the tool should be fast, private and free to use. Every template, guide and line of copy on the site was written
         for TextSnapy.
       </p>
+      <p>Follow {creator.name}:</p>
+      <CreatorLinks />
       <h2>What you’ll find here</h2>
       <ul>
         <li>

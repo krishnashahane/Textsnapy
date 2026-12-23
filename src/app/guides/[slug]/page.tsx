@@ -8,7 +8,8 @@ import JsonLd from '@/components/JsonLd'
 import { GUIDE_MAP, GUIDES } from '@/content/guides'
 import { GUIDE_MORE } from '@/content/more'
 import { pageMeta } from '@/lib/meta'
-import { absoluteUrl, site } from '@/lib/site'
+import { organizationSchema, personSchema } from '@/lib/schema'
+import { absoluteUrl, creator, site } from '@/lib/site'
 
 export const dynamicParams = false
 
@@ -41,8 +42,9 @@ export default async function GuidePage({ params }: PageProps<'/guides/[slug]'>)
           datePublished: g.published,
           dateModified: site.contentUpdated,
           mainEntityOfPage: absoluteUrl(`/guides/${g.slug}`),
-          author: { '@type': 'Organization', name: site.name, url: absoluteUrl('/') },
-          publisher: { '@type': 'Organization', name: site.name, url: absoluteUrl('/') },
+          image: absoluteUrl('/opengraph-image'),
+          author: personSchema,
+          publisher: organizationSchema,
         }}
       />
       <div className="container page narrow">
@@ -57,7 +59,7 @@ export default async function GuidePage({ params }: PageProps<'/guides/[slug]'>)
             <h1>{g.title}</h1>
             <p className="lede">{g.description}</p>
             <p className="muted small">
-              <time dateTime={g.published}>{fmt(g.published)}</time> · {g.minutes} min read
+              By <Link href="/about">{creator.name}</Link> · <time dateTime={g.published}>{fmt(g.published)}</time> · {g.minutes} min read
             </p>
           </header>
           {g.body}
