@@ -60,16 +60,9 @@ Then open [localhost:3000](http://localhost:3000). No configuration is needed.
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A[Your text] --> B[Renderer<br>Canvas 2D]
-  B --> C[Live preview]
-  B --> D[Encoder<br>WebCodecs]
-  S[Cut sounds<br>Web Audio] --> D
-  D --> E[MP4 or WebM file]
-```
-
-The preview and the export share one renderer, so the file matches what you see. If a browser can't encode MP4, TextSnapy tries WebM, then records the canvas live.
+1. **Draw.** One renderer paints every frame on a canvas, for both the preview and the export, so the file matches what you see.
+2. **Add sound.** The Web Audio API creates the cut sounds and times them to each cut.
+3. **Encode.** WebCodecs turns the frames into an MP4. If the browser can't do that, TextSnapy tries WebM, then records the canvas live.
 
 Built with [Next.js](https://nextjs.org) 16, React 19, TypeScript and [Mediabunny](https://mediabunny.dev).
 
