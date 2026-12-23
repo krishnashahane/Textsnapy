@@ -85,26 +85,54 @@ src/
 
 ## Configuration
 
-Every setting is optional. Copy `.env.example` to `.env.local` to change one.
+TextSnapy works without any setup. To change a setting, copy the example file and edit it:
 
-| Variable | Purpose |
-| --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public address used for canonical links, the sitemap and social cards |
-| `NEXT_PUBLIC_CONTACT_EMAIL` | Contact address shown on the site |
-| `NEXT_PUBLIC_ANALYTICS_PROVIDER` | `umami` or `plausible`; leave empty for neither |
-| `NEXT_PUBLIC_ANALYTICS_SRC`, `NEXT_PUBLIC_ANALYTICS_ID` | Script address and site ID for that provider |
-| `NEXT_PUBLIC_ADSENSE_CLIENT` | Replaces the AdSense publisher ID in `src/lib/ads.ts` |
-| `NEXT_PUBLIC_ADS_ENABLED`, `NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE` | Turn on the in-article ad unit and set its slot ID |
+```bash
+cp .env.example .env.local
+```
 
-If you host your own copy, replace the publisher ID in `src/lib/ads.ts` and `public/ads.txt` with yours.
+<details>
+<summary><b>See all settings</b></summary>
+
+<br>
+
+Every name starts with `NEXT_PUBLIC_`, so `SITE_URL` below is `NEXT_PUBLIC_SITE_URL` in the file.
+
+| Setting | What it does |
+| :-- | :-- |
+| **Site** | |
+| `SITE_URL` | Your public address, used in search results, the sitemap and link previews |
+| `CONTACT_EMAIL` | The email address shown on the site |
+| **Analytics** | |
+| `ANALYTICS_PROVIDER` | `umami` or `plausible`; leave empty to use neither |
+| `ANALYTICS_SRC` | The provider's script address |
+| `ANALYTICS_ID` | Your site ID with that provider |
+| **Ads** | |
+| `ADSENSE_CLIENT` | Your AdSense publisher ID |
+| `ADS_ENABLED` | `true` shows the ad unit inside articles |
+| `ADSENSE_SLOT_ARTICLE` | The slot ID for that ad unit |
+
+</details>
+
+> [!IMPORTANT]
+> **Hosting your own copy?** Set your own `CONTACT_EMAIL`, and put your AdSense publisher ID in both `src/lib/ads.ts` and `public/ads.txt`. Otherwise your site will use this project's details.
 
 ## Privacy
 
-Your text is drawn and encoded on your device. It is never uploaded to make a video. A shareable link does contain your text, so share it only with people you want to read it. The public site shows Google ads on its content pages; the [privacy policy](https://www.textsnapy.com/privacy) explains the cookies involved.
+- **Videos stay on your device.** Your text is drawn and encoded in your browser, never uploaded to make a video.
+- **Share links contain your text.** Anyone with the link can read it.
+- **Ads use cookies.** The public site shows Google ads on its content pages. The [privacy policy](https://www.textsnapy.com/privacy) has the details.
 
 ## Contributing
 
-Found a bug or have an idea for a style? [Open an issue](https://github.com/krishnashahane/Textsnapy/issues). For code changes, run `npm run check` before opening a pull request.
+Bug reports and style ideas are welcome: [open an issue](https://github.com/krishnashahane/Textsnapy/issues).
+
+To change the code:
+
+1. Fork the repo and create a branch.
+2. Make your change.
+3. Run `npm run check`. It runs the type check, linter, tests and build.
+4. Open a pull request that explains what changed and why.
 
 ## Creator
 
