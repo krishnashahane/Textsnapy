@@ -1,85 +1,114 @@
+<div align="center">
+
+<img src="public/logo-192.png" alt="TextSnapy logo" width="72" height="72">
+
 # TextSnapy
 
-Free, browser-based text match-cut generator. Type a line, lock a focal word in place, and export a cinematic kinetic-typography video for Reels, Shorts and TikTok.
+**One word holds still. Everything else cuts.**
 
-**Live:** [textsnapy.com](https://www.textsnapy.com)
+A free text match cut generator that runs entirely in your browser.<br>
+Type a line, lock a word and export an HD video for Reels, Shorts or TikTok.
 
-- No sign-up, no uploads — text is rendered and encoded entirely in the browser.
-- 15 templates (documentary, breaking news, finance, cinematic, newspaper, minimal and more).
-- 9:16, 1:1 and 16:9 output at 720p or 1080p, 30 or 60 fps.
-- MP4 (H.264) via WebCodecs, falling back to WebM (VP9/VP8), then MediaRecorder on older browsers.
-- Shareable links that restore a design from the URL.
+### [Open TextSnapy →](https://www.textsnapy.com)
 
-## Stack
+[Templates](https://www.textsnapy.com/templates) · [Examples](https://www.textsnapy.com/examples) · [Guides](https://www.textsnapy.com/guides) · [FAQ](https://www.textsnapy.com/faq)
 
-- [Next.js](https://nextjs.org) 16 (App Router, statically generated) · React 19 · TypeScript
-- [Mediabunny](https://mediabunny.dev) for MP4/WebM encoding and muxing
-- Vitest for engine tests
-- Hosted on Vercel
+<img src="docs/demo.webp" alt="The word “still” stays in one place while the page, font and colours around it keep changing" width="420">
 
-## Getting started
+</div>
 
-Requires Node.js 20.9 or later.
+## What it does
+
+A text match cut pins one word to the same spot on screen while the page around it changes several times a second. By hand, that means aligning dozens of text layers. TextSnapy does it in about thirty seconds.
+
+1. **Write a line.** Your words fill the background of every cut.
+2. **Lock a word.** It stays on the same spot in every frame.
+3. **Pick a style.** Change the font, colours, pacing, motion and sound.
+4. **Export.** The video is made on your own device.
+
+![TextSnapy homepage](docs/screenshot.webp)
+
+## Features
+
+- **15 styles**, including newspaper, documentary, breaking news, cinematic, finance and gaming
+- **Vertical, square and widescreen** (9:16, 1:1, 16:9) at 720p or 1080p, 30 or 60 fps
+- **MP4 export**, with WebM and live recording as automatic fallbacks
+- **Cut sounds made in the browser**, so there are no samples to license
+- **Shareable links** that reopen a design, ready to remix
+- **No account, no uploads and no forced watermark**
+
+## Run it locally
+
+You need Node.js 20.9 or later.
 
 ```bash
+git clone https://github.com/krishnashahane/Textsnapy.git
+cd Textsnapy
 npm install
-cp .env.example .env.local   # optional – see Configuration
-npm run dev                  # http://localhost:3000
+npm run dev
 ```
 
-## Scripts
+Then open [localhost:3000](http://localhost:3000). No configuration is needed.
 
-| Command             | What it does                                       |
-| ------------------- | -------------------------------------------------- |
-| `npm run dev`       | Start the dev server                               |
-| `npm run build`     | Production build                                   |
-| `npm start`         | Serve the production build                         |
-| `npm run lint`      | ESLint                                             |
-| `npm run typecheck` | Generate route types and run `tsc`                 |
-| `npm test`          | Run engine tests (Vitest)                          |
-| `npm run check`     | Typecheck, lint, test and build — run before a PR  |
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create a production build |
+| `npm start` | Serve the production build |
+| `npm test` | Run the tests |
+| `npm run check` | Type check, lint, test and build |
 
-## Project structure
+## How it works
+
+```mermaid
+flowchart LR
+  A[Your text] --> B[Renderer<br>Canvas 2D]
+  B --> C[Live preview]
+  B --> D[Encoder<br>WebCodecs]
+  S[Cut sounds<br>Web Audio] --> D
+  D --> E[MP4 or WebM file]
+```
+
+The preview and the export share one renderer, so the file matches what you see. If a browser can't encode MP4, TextSnapy tries WebM, then records the canvas live.
+
+Built with [Next.js](https://nextjs.org) 16, React 19, TypeScript and [Mediabunny](https://mediabunny.dev).
 
 ```
 src/
-├── app/          Routes: home, /create, /templates, /examples, /guides, /faq,
-│                 tool landing pages, legal pages, sitemap, robots
-├── components/   Shared UI (header, footer, ad slot, analytics, JSON-LD)
-├── content/      Copy for tools, guides, examples and FAQ
-├── editor/       Editor UI and state hook
-├── engine/       Rendering, templates, audio, share-link state and video export
-└── lib/          Site config, metadata, fonts, analytics and ads helpers
+├── app/          Pages, sitemap, robots and metadata
+├── components/   Shared interface parts
+├── content/      Guides, examples, tool pages and FAQ
+├── editor/       The editor and export panel
+├── engine/       Rendering, styles, sound, share links and export
+└── lib/          Site settings, structured data, fonts, analytics and ads
 ```
-
-## Ads
-
-- `public/ads.txt` is a static file served on both `textsnapy.com` and `www` (the apex redirect exempts it). Update it if the publisher ID changes.
-- The AdSense loader is rendered only by content pages (`AdSenseLoader`), never on the 404 page, `/create` or legal pages.
 
 ## Configuration
 
-All settings are optional environment variables (see [`.env.example`](.env.example)). Never commit `.env.local`.
+Every setting is optional. Copy `.env.example` to `.env.local` to change one.
 
-| Variable                                   | Purpose                                                        |
-| ------------------------------------------ | -------------------------------------------------------------- |
-| `NEXT_PUBLIC_SITE_URL`                     | Public origin for canonical URLs, sitemap and Open Graph       |
-| `NEXT_PUBLIC_CONTACT_EMAIL`                | Contact address shown on Contact, About and legal pages        |
-| `NEXT_PUBLIC_ANALYTICS_PROVIDER`           | `umami` or `plausible` (empty disables)                        |
-| `NEXT_PUBLIC_ANALYTICS_SRC` / `_ID`        | Script URL and site ID for that provider                       |
-| `NEXT_PUBLIC_ADSENSE_CLIENT`               | Overrides the AdSense publisher ID built into `src/lib/ads.ts` |
-| `NEXT_PUBLIC_ADS_ENABLED`                  | `true` to render manual ad slots                               |
-| `NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE`         | Slot ID for the in-article ad unit                             |
+| Variable | Purpose |
+| --- | --- |
+| `NEXT_PUBLIC_SITE_URL` | Public address used for canonical links, the sitemap and social cards |
+| `NEXT_PUBLIC_CONTACT_EMAIL` | Contact address shown on the site |
+| `NEXT_PUBLIC_ANALYTICS_PROVIDER` | `umami` or `plausible`; leave empty for neither |
+| `NEXT_PUBLIC_ANALYTICS_SRC`, `NEXT_PUBLIC_ANALYTICS_ID` | Script address and site ID for that provider |
+| `NEXT_PUBLIC_ADSENSE_CLIENT` | Replaces the AdSense publisher ID in `src/lib/ads.ts` |
+| `NEXT_PUBLIC_ADS_ENABLED`, `NEXT_PUBLIC_ADSENSE_SLOT_ARTICLE` | Turn on the in-article ad unit and set its slot ID |
+
+If you host your own copy, replace the publisher ID in `src/lib/ads.ts` and `public/ads.txt` with yours.
 
 ## Privacy
 
-- User text never leaves the browser. Shareable links carry settings in the URL query, which analytics strip before sending.
-- Vercel Web Analytics is cookieless; it and any optional provider are skipped under Do Not Track or Global Privacy Control.
-- A strict Content Security Policy and security headers are set in [`next.config.ts`](next.config.ts).
+Your text is drawn and encoded on your device. It is never uploaded to make a video. A shareable link does contain your text, so share it only with people you want to read it. The public site shows Google ads on its content pages; the [privacy policy](https://www.textsnapy.com/privacy) explains the cookies involved.
+
+## Contributing
+
+Found a bug or have an idea for a style? [Open an issue](https://github.com/krishnashahane/Textsnapy/issues). For code changes, run `npm run check` before opening a pull request.
 
 ## Creator
 
-Created by **Krishna Shahane** – [Instagram](https://www.instagram.com/urstrulylkrishna/) · [X](https://x.com/krishnashahane_) · [GitHub](https://github.com/krishnashahane)
+Made by **Krishna Shahane**: [Instagram](https://www.instagram.com/urstrulylkrishna/) · [X](https://x.com/krishnashahane_) · [GitHub](https://github.com/krishnashahane)
 
 ## License
 
