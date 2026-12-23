@@ -77,6 +77,10 @@ All settings are optional environment variables (see [`.env.example`](.env.examp
 - Vercel Web Analytics is cookieless; it and any optional provider are skipped under Do Not Track or Global Privacy Control.
 - A strict Content Security Policy and security headers are set in [`next.config.ts`](next.config.ts).
 
+## Creator
+
+Created by **Krishna Shahane** – [Instagram](https://www.instagram.com/urstrulylkrishna/) · [X](https://x.com/krishnashahane_) · [GitHub](https://github.com/krishnashahane)
+
 ## License
 
 [MIT](LICENSE)
