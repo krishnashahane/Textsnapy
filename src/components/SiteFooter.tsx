@@ -66,7 +66,7 @@ export default function SiteFooter() {
       </div>
       <div className="container site-footer__base">
         <span>© {new Date().getFullYear()} TextSnapy</span>
-        <span>Videos are rendered on your device. Your text never leaves your browser.</span>
+        <span>Videos are made on your device. Your text is only shared if you share a link to your design.</span>
       </div>
     </footer>
   )

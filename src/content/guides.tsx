@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
+import { MEASURED_GUIDES } from './measured'
 
 export interface Guide {
   slug: string
@@ -19,7 +20,7 @@ export const GUIDES: Guide[] = [
     description:
       'A text match cut keeps one word perfectly still while everything around it changes. Here is where the idea comes from, why it grabs attention and when to use it.',
     published: '2026-10-03',
-    minutes: 7,
+    minutes: 5,
     body: (
       <>
         <p>
@@ -102,7 +103,7 @@ export const GUIDES: Guide[] = [
     description:
       'A practical tutorial: write the line, choose the focal word, pick a style, tune pacing and export a vertical MP4 – plus how to do it manually in a video editor.',
     published: '2026-10-03',
-    minutes: 9,
+    minutes: 5,
     body: (
       <>
         <p>
@@ -189,7 +190,7 @@ export const GUIDES: Guide[] = [
     description:
       'The maths behind anchoring a word, generating context around it, and rendering and encoding HD video entirely inside a web browser.',
     published: '2026-10-03',
-    minutes: 8,
+    minutes: 6,
     body: (
       <>
         <p>
@@ -265,7 +266,7 @@ export const GUIDES: Guide[] = [
     description:
       'Practical ways to use the text match cut effect – hooks, series intros, product teasers, lesson openers and more – with the settings that suit each one.',
     published: '2026-10-03',
-    minutes: 8,
+    minutes: 4,
     body: (
       <>
         <p>
@@ -356,7 +357,7 @@ export const GUIDES: Guide[] = [
     description:
       'How to export a text match cut and get it onto Instagram Reels, YouTube Shorts and TikTok – formats, file types, adding licensed music and staying clear of on-screen buttons.',
     published: '2026-10-03',
-    minutes: 8,
+    minutes: 5,
     body: (
       <>
         <p>
@@ -370,7 +371,8 @@ export const GUIDES: Guide[] = [
             <strong>Format:</strong> 9:16 at 1080p, which gives a 1080×1920 file.
           </li>
           <li>
-            <strong>Frame rate:</strong> 30 fps unless you use 10+ cuts per second, in which case try 60.
+            <strong>Frame rate:</strong> 30 fps unless you use 11 or more cuts per second, in which case try 60. The{' '}
+            <Link href="/guides/cuts-per-second-frame-rate">frame rate guide</Link> shows why.
           </li>
           <li>
             <strong>File type:</strong> MP4 (H.264). If your browser can only produce WebM, re-export from Chrome, Edge or Safari
@@ -427,6 +429,7 @@ export const GUIDES: Guide[] = [
       </>
     ),
   },
+  ...MEASURED_GUIDES,
 ]
 
 export const GUIDE_MAP = new Map(GUIDES.map((g) => [g.slug, g]))
