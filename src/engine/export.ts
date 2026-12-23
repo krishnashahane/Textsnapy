@@ -23,13 +23,10 @@ export class ExportError extends Error {}
 
 const scaleFor = (q: Quality) => (q === '1080' ? 1 : 2 / 3)
 
-export const canUseWebCodecs = () =>
-  typeof window !== 'undefined' && 'VideoEncoder' in window && 'VideoFrame' in window
+export const canUseWebCodecs = () => typeof window !== 'undefined' && 'VideoEncoder' in window && 'VideoFrame' in window
 
 const canRecord = () =>
-  typeof window !== 'undefined' &&
-  'MediaRecorder' in window &&
-  typeof HTMLCanvasElement.prototype.captureStream === 'function'
+  typeof window !== 'undefined' && 'MediaRecorder' in window && typeof HTMLCanvasElement.prototype.captureStream === 'function'
 
 export const exportSupported = () => canUseWebCodecs() || canRecord()
 
@@ -47,7 +44,12 @@ async function prepare(s: Settings, font: FontResolver, q: Quality) {
 
 const isAbort = (e: unknown) => e instanceof DOMException && e.name === 'AbortError'
 
-async function withWebCodecs(s: Settings, font: FontResolver, o: ExportOptions, ext: 'mp4' | 'webm'): Promise<ExportResult | null> {
+async function withWebCodecs(
+  s: Settings,
+  font: FontResolver,
+  o: ExportOptions,
+  ext: 'mp4' | 'webm',
+): Promise<ExportResult | null> {
   const mb = await import('mediabunny')
   const { r, canvas, w, h } = await prepare(s, font, o.quality)
   aborted(o.signal)
@@ -67,7 +69,11 @@ async function withWebCodecs(s: Settings, font: FontResolver, o: ExportOptions, 
     format: ext === 'mp4' ? new mb.Mp4OutputFormat({ fastStart: 'in-memory' }) : new mb.WebMOutputFormat(),
     target: new mb.BufferTarget(),
   })
-  const video = new mb.CanvasSource(canvas, { codec: vcodec, bitrate, keyFrameInterval: 2 })
+  const video = new mb.CanvasSource(canvas, {
+    codec: vcodec,
+    bitrate,
+    keyFrameInterval: 2,
+  })
   output.addVideoTrack(video, { frameRate: o.fps })
   const audio = soundtrack && acodec ? new mb.AudioBufferSource({ codec: acodec, bitrate: mb.QUALITY_HIGH }) : null
   if (audio) output.addAudioTrack(audio)
@@ -94,7 +100,13 @@ async function withWebCodecs(s: Settings, font: FontResolver, o: ExportOptions, 
   const buf = output.target.buffer
   if (!buf) throw new ExportError('The encoder finished without producing a file.')
   o.onProgress(1)
-  return { blob: new Blob([buf], { type: ext === 'mp4' ? 'video/mp4' : 'video/webm' }), ext, withAudio: !!audio, width: w, height: h }
+  return {
+    blob: new Blob([buf], { type: ext === 'mp4' ? 'video/mp4' : 'video/webm' }),
+    ext,
+    withAudio: !!audio,
+    width: w,
+    height: h,
+  }
 }
 
 const RECORDER_TYPES = [
@@ -123,7 +135,10 @@ async function withRecorder(s: Settings, font: FontResolver, o: ExportOptions): 
     dest.stream.getAudioTracks().forEach((t) => stream.addTrack(t))
   }
 
-  const rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: o.quality === '1080' ? 10_000_000 : 6_000_000 })
+  const rec = new MediaRecorder(stream, {
+    mimeType: mime,
+    videoBitsPerSecond: o.quality === '1080' ? 10_000_000 : 6_000_000,
+  })
   const chunks: Blob[] = []
   rec.ondataavailable = (e) => e.data.size && chunks.push(e.data)
   const done = new Promise<void>((res, rej) => {
@@ -153,7 +168,13 @@ async function withRecorder(s: Settings, font: FontResolver, o: ExportOptions): 
   await done
   aborted(o.signal)
   const type = mime.split(';')[0] ?? 'video/webm'
-  return { blob: new Blob(chunks, { type }), ext: type === 'video/mp4' ? 'mp4' : 'webm', withAudio: !!actx, width: w, height: h }
+  return {
+    blob: new Blob(chunks, { type }),
+    ext: type === 'video/mp4' ? 'mp4' : 'webm',
+    withAudio: !!actx,
+    width: w,
+    height: h,
+  }
 }
 
 export async function exportVideo(s: Settings, font: FontResolver, o: ExportOptions): Promise<ExportResult> {
@@ -171,10 +192,12 @@ export async function exportVideo(s: Settings, font: FontResolver, o: ExportOpti
       if (o.signal.aborted || isAbort(e)) throw e
       if (e instanceof ExportError && method === methods.at(-1)) throw e
       failed = true
-      console.warn('TextSnapy: export method failed, trying the next one.', e)
     }
   }
-  if (failed) throw new ExportError('Your device ran out of room to encode this video. Close other tabs or choose 720p at 30 fps, then try again.')
+  if (failed)
+    throw new ExportError(
+      'Your device ran out of room to encode this video. Close other tabs or choose 720p at 30 fps, then try again.',
+    )
   throw new ExportError('Video export is not supported in this browser. Try the latest Chrome, Edge, Safari or Firefox.')
 }
 

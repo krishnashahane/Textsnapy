@@ -90,10 +90,16 @@ interface Look {
  * Background and surrounding copy are cached per cut; only the focal word and
  * camera transform are drawn every frame, which keeps 60fps previews cheap.
  */
+/** Blur strengths: words beside the focal word stay clearer than the rest of the page. */
+const NEAR = 0.35
+const FAR = 1
+
 export class Renderer {
   readonly canvas: HTMLCanvasElement
   private ctx: Ctx
   private layer: HTMLCanvasElement
+  /** Off-screen text layers, blurred once each instead of once per word. Keyed by blur strength. */
+  private soft = new Map<number, HTMLCanvasElement>()
   private lctx: Ctx
   private bgCache = new Map<string, HTMLCanvasElement>()
   private s!: Settings
@@ -142,9 +148,7 @@ export class Renderer {
     if (typeof document === 'undefined' || !document.fonts) return
     const ids = new Set<FontId>([this.s.font, 'inter', ...(this.s.fontMix ? this.tpl.fontPool : [])])
     await Promise.all(
-      [...ids].map((id) =>
-        document.fonts.load(`${fontWeight(id, this.s.weight)} 40px ${this.font(id)}`).catch(() => []),
-      ),
+      [...ids].map((id) => document.fonts.load(`${fontWeight(id, this.s.weight)} 40px ${this.font(id)}`).catch(() => [])),
     )
     this.invalidate()
   }
@@ -250,8 +254,45 @@ export class Renderer {
     }
   }
 
-  private blurFor(amount: number) {
-    return this.s.blur > 0 && supportsFilter() ? `blur(${(this.s.blur * amount * 9 * this.u).toFixed(2)}px)` : 'none'
+  private blurPx(amount: number) {
+    return this.s.blur > 0 && supportsFilter() ? this.s.blur * amount * 9 * this.u : 0
+  }
+
+  /** Room around a text layer, so words just outside the frame still blur into it. */
+  private softPad() {
+    return Math.ceil(this.blurPx(1) * 3)
+  }
+
+  /** Where to draw text that needs `amount` of blur: a cleared off-screen layer, or the page itself if blur is off. */
+  private textCtx(amount: number, fill: string): Ctx {
+    if (!this.blurPx(amount)) return this.lctx
+    const pad = this.softPad()
+    let c = this.soft.get(amount)
+    if (!c) this.soft.set(amount, (c = makeCanvas(2, 2)))
+    if (c.width !== this.w + pad * 2 || c.height !== this.h + pad * 2) {
+      c.width = this.w + pad * 2
+      c.height = this.h + pad * 2
+    }
+    const ctx = ctx2d(c)
+    ctx.setTransform(1, 0, 0, 1, 0, 0)
+    ctx.clearRect(0, 0, c.width, c.height)
+    ctx.translate(pad, pad)
+    ctx.textBaseline = 'alphabetic'
+    ctx.fillStyle = fill
+    return ctx
+  }
+
+  /** Blur the off-screen text layers onto the page. */
+  private flushSoft() {
+    const ctx = this.lctx
+    ctx.globalAlpha = 1
+    for (const [amount, c] of this.soft) {
+      const px = this.blurPx(amount)
+      if (!px) continue
+      ctx.filter = `blur(${px.toFixed(2)}px)`
+      ctx.drawImage(c, -this.softPad(), -this.softPad())
+    }
+    ctx.filter = 'none'
   }
 
   private renderLayer(cut: number) {
@@ -265,49 +306,49 @@ export class Renderer {
     ctx.fillStyle = look.fg
     const box = this.focusBox(ctx)
     const pad = fpx * 0.45
+    const near = this.textCtx(NEAR, look.fg)
+    const far = this.textCtx(FAR, look.fg)
 
     const focalRow = (font: FontId, limit?: number) => {
-      ctx.filter = this.blurFor(0.35)
-      ctx.globalAlpha = Math.min(1, s.dim + 0.15)
-      this.setType(ctx, font, fpx)
-      this.drawAround(ctx, stream, box.base, box.x0 - pad + ctx.measureText(' ').width, box.x1 + pad - ctx.measureText(' ').width, limit)
+      near.globalAlpha = Math.min(1, s.dim + 0.15)
+      this.setType(near, font, fpx)
+      const space = near.measureText(' ').width
+      this.drawAround(near, stream, box.base, box.x0 - pad + space, box.x1 + pad - space, limit)
     }
 
     if (s.layout === 'page') {
       const lh = fpx * s.lineHeight
       const offset = r() * fpx * 4
       focalRow(this.rowFont(r))
-      ctx.filter = this.blurFor(1)
-      ctx.globalAlpha = s.dim
+      far.globalAlpha = s.dim
       for (const dir of [-1, 1]) {
         for (let y = box.base + dir * lh; y > -lh && y < h + lh; y += dir * lh) {
-          this.setType(ctx, this.rowFont(r), fpx)
-          this.drawRow(ctx, stream, -offset - r() * fpx * 2, y, w + fpx)
+          this.setType(far, this.rowFont(r), fpx)
+          this.drawRow(far, stream, -offset - r() * fpx * 2, y, w + fpx)
         }
       }
     } else if (s.layout === 'caption') {
       const font = this.rowFont(r)
       focalRow(font, 1 + Math.floor(r() * 2))
-      ctx.filter = this.blurFor(1)
-      ctx.globalAlpha = s.dim * 0.45
+      far.globalAlpha = s.dim * 0.45
       const lh = fpx * s.lineHeight
       for (const dir of [-1, 1]) {
-        this.setType(ctx, font, fpx)
+        this.setType(far, font, fpx)
         const y = box.base + dir * lh
         const words = [stream.next(), stream.next(), stream.next()].map((x) => applyCase(x, s.textCase)).join(' ')
-        ctx.textAlign = 'center'
-        ctx.fillText(words, s.posX * w + (r() - 0.5) * fpx * 2, y)
-        ctx.textAlign = 'start'
+        far.textAlign = 'center'
+        far.fillText(words, s.posX * w + (r() - 0.5) * fpx * 2, y)
+        far.textAlign = 'start'
       }
     } else {
-      this.renderNewspaper(ctx, r, stream, box, look, focalRow)
+      this.renderNewspaper(ctx, far, r, stream, box, look, focalRow)
     }
-    ctx.filter = 'none'
-    ctx.globalAlpha = 1
+    this.flushSoft()
   }
 
   private renderNewspaper(
     ctx: Ctx,
+    far: Ctx,
     r: () => number,
     stream: WordStream,
     box: { base: number },
@@ -326,34 +367,45 @@ export class Renderer {
     rule(box.base - fpx * 1.05)
     rule(box.base + fpx * 0.42)
 
-    type Block = { kind: 'head' | 'body'; size: number; lines: number; cols: number; font: FontId; height: number }
+    type Block = {
+      kind: 'head' | 'body'
+      size: number
+      lines: number
+      cols: number
+      font: FontId
+      height: number
+    }
     const make = (): Block => {
       const head = r() < 0.38
       const size = head ? fpx * (0.75 + r() * 0.55) : fpx * (0.34 + r() * 0.12)
       const lines = head ? 1 + Math.floor(r() * 2) : 3 + Math.floor(r() * 5)
       const cols = head ? 1 : (w > h ? 3 : 2) + Math.floor(r() * 2)
       const lead = head ? 1.08 : 1.32
-      return { kind: head ? 'head' : 'body', size, lines, cols, font: this.rowFont(r), height: size * lead * lines + fpx * 0.45 }
+      return {
+        kind: head ? 'head' : 'body',
+        size,
+        lines,
+        cols,
+        font: this.rowFont(r),
+        height: size * lead * lines + fpx * 0.45,
+      }
     }
     const draw = (b: Block, top: number) => {
-      ctx.filter = this.blurFor(1)
-      ctx.globalAlpha = b.kind === 'head' ? s.dim : s.dim * 0.85
-      this.setType(ctx, b.font, b.size, b.kind === 'head' ? 800 : 400)
+      far.globalAlpha = b.kind === 'head' ? s.dim : s.dim * 0.85
+      this.setType(far, b.font, b.size, b.kind === 'head' ? 800 : 400)
       const gap = fpx * 0.5
       const colW = (w - margin * 2 - gap * (b.cols - 1)) / b.cols
       const lead = b.kind === 'head' ? 1.08 : 1.32
       for (let c = 0; c < b.cols; c++) {
         const x = margin + c * (colW + gap)
-        for (let l = 0; l < b.lines; l++) this.drawRow(ctx, stream, x, top + b.size * (0.9 + l * lead), x + colW)
+        for (let l = 0; l < b.lines; l++) this.drawRow(far, stream, x, top + b.size * (0.9 + l * lead), x + colW)
         if (c > 0) {
-          ctx.filter = 'none'
           ctx.globalAlpha = s.dim * 0.5
           ctx.fillRect(x - gap / 2, top, ruleW, b.size * lead * b.lines)
-          ctx.globalAlpha = s.dim * 0.85
-          ctx.filter = this.blurFor(1)
+          // Without blur, text and rules share one context.
+          far.globalAlpha = s.dim * 0.85
         }
       }
-      ctx.filter = 'none'
       rule(top + b.height - fpx * 0.25)
     }
     ctx.fillStyle = look.fg
