@@ -54,8 +54,11 @@ export default function ExportPanel({ settings, onCredit }: Props) {
         quality,
         fps: fps === '60' ? 60 : 30,
         signal: ac.signal,
-        onProgress: (progress) => setState({ kind: 'working', progress }),
+        onProgress: (progress) => {
+          if (abortRef.current === ac && !ac.signal.aborted) setState({ kind: 'working', progress })
+        },
       })
+      if (ac.signal.aborted) return
       if (urlRef.current) URL.revokeObjectURL(urlRef.current)
       const url = URL.createObjectURL(result.blob)
       urlRef.current = url
@@ -63,7 +66,8 @@ export default function ExportPanel({ settings, onCredit }: Props) {
       track('generation_completed', { template: settings.template, aspect: settings.aspect, format: result.ext, quality })
       requestAnimationFrame(() => statusRef.current?.focus())
     } catch (e) {
-      if (e instanceof DOMException && e.name === 'AbortError') return setState({ kind: 'idle' })
+      // Cancelled, or replaced by a newer export: that action already set the state.
+      if (ac.signal.aborted) return
       const message = e instanceof Error && e.message ? e.message : 'Something went wrong while encoding.'
       setState({ kind: 'error', message })
     }

@@ -45,19 +45,20 @@ async function prepare(s: Settings, font: FontResolver, q: Quality) {
   return { r, canvas, ...outputSize(s, scaleFor(q)) }
 }
 
-async function withWebCodecs(s: Settings, font: FontResolver, o: ExportOptions): Promise<ExportResult | null> {
+const isAbort = (e: unknown) => e instanceof DOMException && e.name === 'AbortError'
+
+async function withWebCodecs(s: Settings, font: FontResolver, o: ExportOptions, ext: 'mp4' | 'webm'): Promise<ExportResult | null> {
   const mb = await import('mediabunny')
   const { r, canvas, w, h } = await prepare(s, font, o.quality)
+  aborted(o.signal)
 
-  let ext: 'mp4' | 'webm' = 'mp4'
-  let vcodec = await mb.getFirstEncodableVideoCodec(['avc'], { width: w, height: h })
-  if (!vcodec) {
-    ext = 'webm'
-    vcodec = await mb.getFirstEncodableVideoCodec(['vp9', 'vp8'], { width: w, height: h })
-  }
+  // ~8 Mbps at 1080p/30 – well above what Reels/Shorts/TikTok re-encode to, without bloated files.
+  const bitrate = Math.round((w * h * (o.fps === 60 ? 45 : 30) * 0.13) / 1000) * 1000
+  const vcodec = await mb.getFirstEncodableVideoCodec(ext === 'mp4' ? ['avc'] : ['vp9', 'vp8'], { width: w, height: h, bitrate })
   if (!vcodec) return null
 
-  const soundtrack = await renderSoundtrack(s.sound, cutTimes(s), s.duration, s.endHold)
+  // A silent video beats no video: sound problems never fail the export.
+  const soundtrack = await renderSoundtrack(s.sound, cutTimes(s), s.duration, s.endHold).catch(() => null)
   const acodec = soundtrack
     ? await mb.getFirstEncodableAudioCodec(ext === 'mp4' ? ['aac', 'opus'] : ['opus'], { numberOfChannels: 2, sampleRate: 48000 })
     : null
@@ -66,8 +67,6 @@ async function withWebCodecs(s: Settings, font: FontResolver, o: ExportOptions):
     format: ext === 'mp4' ? new mb.Mp4OutputFormat({ fastStart: 'in-memory' }) : new mb.WebMOutputFormat(),
     target: new mb.BufferTarget(),
   })
-  // ~8 Mbps at 1080p/30 – well above what Reels/Shorts/TikTok re-encode to, without bloated files.
-  const bitrate = Math.round((w * h * (o.fps === 60 ? 45 : 30) * 0.13) / 1000) * 1000
   const video = new mb.CanvasSource(canvas, { codec: vcodec, bitrate, keyFrameInterval: 2 })
   output.addVideoTrack(video, { frameRate: o.fps })
   const audio = soundtrack && acodec ? new mb.AudioBufferSource({ codec: acodec, bitrate: mb.QUALITY_HIGH }) : null
@@ -158,11 +157,24 @@ async function withRecorder(s: Settings, font: FontResolver, o: ExportOptions): 
 }
 
 export async function exportVideo(s: Settings, font: FontResolver, o: ExportOptions): Promise<ExportResult> {
-  if (canUseWebCodecs()) {
-    const res = await withWebCodecs(s, font, o)
-    if (res) return res
+  // Best format first. If an encoder is missing or gives up part-way, start again with the next method.
+  const methods: (() => Promise<ExportResult | null>)[] = []
+  if (canUseWebCodecs()) for (const ext of ['mp4', 'webm'] as const) methods.push(() => withWebCodecs(s, font, o, ext))
+  if (canRecord()) methods.push(() => withRecorder(s, font, o))
+  let failed = false
+  for (const method of methods) {
+    aborted(o.signal)
+    try {
+      const res = await method()
+      if (res) return res
+    } catch (e) {
+      if (o.signal.aborted || isAbort(e)) throw e
+      if (e instanceof ExportError && method === methods.at(-1)) throw e
+      failed = true
+      console.warn('TextSnapy: export method failed, trying the next one.', e)
+    }
   }
-  if (canRecord()) return withRecorder(s, font, o)
+  if (failed) throw new ExportError('Your device ran out of room to encode this video. Close other tabs or choose 720p at 30 fps, then try again.')
   throw new ExportError('Video export is not supported in this browser. Try the latest Chrome, Edge, Safari or Firefox.')
 }
 
