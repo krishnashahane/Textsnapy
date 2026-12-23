@@ -2,7 +2,7 @@ import Link from 'next/link'
 import LegalPage from '@/components/LegalPage'
 import PrivacySettingsButton from '@/components/PrivacySettingsButton'
 import { pageMeta } from '@/lib/meta'
-import { site } from '@/lib/site'
+import { creator, site } from '@/lib/site'
 
 export const metadata = pageMeta({
   title: 'Privacy Policy',
@@ -23,7 +23,7 @@ export default function PrivacyPage() {
 
       <h2>Who we are</h2>
       <p>
-        TextSnapy (www.textsnapy.com) is an independent website run by its developer, who is responsible for the processing
+        TextSnapy (www.textsnapy.com) is an independent website created and run by {creator.name}, who is responsible for the processing
         described here. You can reach us at <a href={`mailto:${site.contactEmail}`}>{site.contactEmail}</a>.
       </p>
 
@@ -113,6 +113,11 @@ export default function PrivacyPage() {
         Framework, before personalised ads or advertising cookies are used. You can change or withdraw your choice at any time
         with <PrivacySettingsButton /> in the footer of every page. Blocking third-party cookies in your browser also prevents
         advertising cookies; the editor keeps working either way.
+      </p>
+      <p>
+        We do not sell your personal information for money. Some US state laws, including California’s, may treat the use of
+        advertising cookies for personalised ads as “selling” or “sharing” personal information. You can opt out of personalised
+        ads with the links above, or email us and we will help.
       </p>
 
       <h2>6. Email</h2>
