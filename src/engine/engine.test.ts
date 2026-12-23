@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { decodeShare, encodeShare, sanitize } from './state'
 import { TEMPLATES, templateSettings } from './templates'
-import { buildPool, cleanText, rng, suggestFocus } from './text'
+import { buildPool, cleanText, MAX_FOCUS, MAX_TEXT, rng, suggestFocus } from './text'
 import { fileName } from './export'
 import { EXAMPLES } from '@/content/examples'
 import { TEMPLATE_MAP } from './templates'
@@ -39,9 +39,16 @@ describe('state', () => {
     const s = { ...templateSettings('meme'), text: 'नमस्ते — 🚀 test', focus: '🚀', cps: 13 }
     expect(decodeShare(encodeShare(s))).toEqual(s)
   })
+  it('opens links for the longest text in any script', () => {
+    for (const ch of ['क', '🚀', '"', '\n']) {
+      const s = { ...templateSettings('meme'), text: ch.repeat(MAX_TEXT / ch.length), focus: 'क'.repeat(MAX_FOCUS) }
+      expect(decodeShare(encodeShare(s))).toEqual(sanitize(s))
+      expect(decodeShare(encodeShare(s))).not.toBeNull()
+    }
+  })
   it('rejects or repairs hostile input', () => {
     expect(decodeShare('not base64!')).toBeNull()
-    expect(decodeShare('x'.repeat(5000))).toBeNull()
+    expect(decodeShare('x'.repeat(9000))).toBeNull()
     const s = sanitize({ template: '../../etc', cps: 1e9, bg: 'red;background:url(x)', font: 'evil', text: 42, __proto__: { x: 1 } })
     expect(s.template).toBe('newspaper')
     expect(s.cps).toBe(15)

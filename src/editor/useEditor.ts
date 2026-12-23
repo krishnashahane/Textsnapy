@@ -46,6 +46,9 @@ export function useEditor(initialTemplate?: string) {
       next = shared
       if (draft && !isSampleCopy(draft)) loaded = { message: 'Loaded a shared design.', undo: draft }
       track('template_remixed', { template: shared.template, via: 'share_link' })
+    } else if (params.has('s')) {
+      next = draft ?? templateSettings(initialTemplate ?? 'newspaper')
+      loaded = { message: 'That shared link is incomplete or damaged. Ask for it to be copied again.' }
     } else if (t && TEMPLATE_MAP.has(t)) {
       next = templateSettings(t, draft && !isSampleCopy(draft) ? draft : undefined)
       track('template_remixed', { template: t, via: 'template_link' })

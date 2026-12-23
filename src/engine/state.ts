@@ -102,7 +102,8 @@ export function encodeShare(s: Settings): string {
   return toB64Url(JSON.stringify(diff))
 }
 
-export const MAX_SHARE = 4096
+/** Fits the longest design the editor allows (1,200 characters in any script) with room to spare. */
+export const MAX_SHARE = 8192
 
 export function decodeShare(param: string | null): Settings | null {
   if (!param || param.length > MAX_SHARE || !/^[A-Za-z0-9_-]+$/.test(param)) return null
