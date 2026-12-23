@@ -1,7 +1,8 @@
 import Link from 'next/link'
 import { TOOLS } from '@/content/tools'
 import { GUIDES } from '@/content/guides'
-import { site } from '@/lib/site'
+import { creator, site } from '@/lib/site'
+import CreatorLinks from './CreatorLinks'
 import { LogoMark } from './Logo'
 import PrivacySettingsButton from './PrivacySettingsButton'
 
@@ -56,6 +57,12 @@ export default function SiteFooter() {
             </ul>
           </nav>
         ))}
+      </div>
+      <div className="container site-footer__creator">
+        <p>
+          Created by <strong>{creator.name}</strong>
+        </p>
+        <CreatorLinks />
       </div>
       <div className="container site-footer__base">
         <span>© {new Date().getFullYear()} TextSnapy</span>

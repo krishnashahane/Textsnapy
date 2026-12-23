@@ -343,6 +343,11 @@ textarea {
   gap: 22px;
   justify-items: start;
 }
+.hero__eyebrow {
+  margin: 0;
+  font-size: 15px;
+  color: var(--accent);
+}
 .hero__title {
   font-size: clamp(44px, 8vw, 96px);
   line-height: 0.98;
@@ -734,12 +739,37 @@ textarea {
 .site-footer ul a:hover {
   text-decoration: underline;
 }
+.site-footer__creator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  margin-top: 48px;
+}
+.site-footer__creator p {
+  margin: 0;
+}
+.site-footer .creator-links,
+.prose .creator-links,
+.creator-links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  margin: 0;
+  padding: 0;
+}
+.creator-links a {
+  display: inline-block;
+  padding: 6px 0;
+}
 .site-footer__base {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px;
-  margin-top: 48px;
+  margin-top: 20px;
   padding-top: 20px;
   border-top: 1px solid var(--line);
   color: var(--muted);
