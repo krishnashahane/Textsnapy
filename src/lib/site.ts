@@ -9,9 +9,6 @@ export const site = {
   description:
     'TextSnapy is a free text match cut generator. Type a line, lock one word in place and export an HD video for Reels, Shorts and TikTok. No sign-up or uploads.',
   contactEmail: env(process.env.NEXT_PUBLIC_CONTACT_EMAIL) || 'developerkrishna17@gmail.com',
-  legalUpdated: '23 December 2026',
-  /** Bump when page content changes; feeds sitemap lastmod. */
-  contentUpdated: '2026-12-23',
 } as const
 
 /** The person who made and runs the site. Shown in the footer, About page, guide bylines and structured data. */

@@ -102,8 +102,6 @@ Every name starts with `NEXT_PUBLIC_`, so `SITE_URL` below is `NEXT_PUBLIC_SITE_
 | `ANALYTICS_ID` | Your site ID with that provider |
 | **Ads** | |
 | `ADSENSE_CLIENT` | Your AdSense publisher ID |
-| `ADS_ENABLED` | `true` shows the ad unit inside articles |
-| `ADSENSE_SLOT_ARTICLE` | The slot ID for that ad unit |
 
 </details>
 

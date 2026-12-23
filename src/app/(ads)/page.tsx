@@ -12,6 +12,7 @@ import { TOOLS } from '@/content/tools'
 import { pageMeta } from '@/lib/meta'
 import { appSchema, organizationSchema, websiteSchema } from '@/lib/schema'
 import { site } from '@/lib/site'
+import { firstSentence } from '@/lib/text'
 
 export const metadata = pageMeta({
   title: 'TextSnapy – Free Text Match Cut Generator for Reels, Shorts & TikTok',
@@ -21,24 +22,57 @@ export const metadata = pageMeta({
 })
 
 const steps = [
-  { n: '1', h: 'Write a line', p: 'A hook, a quote, a product name. Your words become the background of every cut.' },
-  { n: '2', h: 'Lock one word', p: 'Tap the word that matters. It stays pinned to the same pixel while everything else changes.' },
-  { n: '3', h: 'Choose a style', p: 'Fifteen original looks – from archive paper to neon HUD – each fully adjustable.' },
-  { n: '4', h: 'Export & post', p: 'Render an HD MP4 on your own device and send it straight to Reels, Shorts or TikTok.' },
+  {
+    n: '1',
+    h: 'Write a line',
+    p: 'A hook, a quote, a product name. Your words become the background of every cut.',
+  },
+  {
+    n: '2',
+    h: 'Lock one word',
+    p: 'Tap the word that matters. It stays pinned to the same pixel while everything else changes.',
+  },
+  {
+    n: '3',
+    h: 'Choose a style',
+    p: 'Fifteen original looks – from archive paper to neon HUD – each fully adjustable.',
+  },
+  {
+    n: '4',
+    h: 'Export & post',
+    p: 'Render an HD MP4 on your own device and send it straight to Reels, Shorts or TikTok.',
+  },
 ]
 
 const uses = [
-  { h: 'Hooks that stop the scroll', p: 'One word, repeated across twenty pages in two seconds, says “this matters” before a viewer can swipe.' },
-  { h: 'Series intros', p: 'Save a look as a link and reuse it every episode. Change the word, keep the identity.' },
-  { h: 'Explainers & lessons', p: 'Introduce the key term of a lesson – “inflation”, “recursion” – so it sticks.' },
-  { h: 'Launches & teasers', p: 'Let a product name or date hold still while the world moves around it.' },
+  {
+    h: 'Hooks that stop the scroll',
+    p: 'One word, repeated across twenty pages in two seconds, says “this matters” before a viewer can swipe.',
+  },
+  {
+    h: 'Series intros',
+    p: 'Save a look as a link and reuse it every episode. Change the word, keep the identity.',
+  },
+  {
+    h: 'Explainers & lessons',
+    p: 'Introduce the key term of a lesson – “inflation”, “recursion” – so it sticks.',
+  },
+  {
+    h: 'Launches & teasers',
+    p: 'Let a product name or date hold still while the world moves around it.',
+  },
 ]
 
 export default function Home() {
   return (
     <>
       <AdSenseLoader />
-      <JsonLd data={{ '@context': 'https://schema.org', '@graph': [websiteSchema, organizationSchema, appSchema] }} />
+      <JsonLd
+        data={{
+          '@context': 'https://schema.org',
+          '@graph': [websiteSchema, organizationSchema, appSchema],
+        }}
+      />
       <section className="hero">
         <div className="container hero__grid">
           <div className="hero__inner">
@@ -49,8 +83,8 @@ export default function Home() {
               <em>Everything else cuts.</em>
             </h1>
             <p className="hero__lede">
-              {site.tagline} Type a line, lock the word that matters and export an HD video for Reels, Shorts or TikTok – no account,
-              nothing uploaded.
+              {site.tagline} Type a line, lock the word that matters and export an HD video for Reels, Shorts or TikTok – no
+              account, nothing uploaded.
             </p>
             <div className="hero__cta">
               <a href="#editor" className="btn btn--primary btn--lg">
@@ -75,7 +109,9 @@ export default function Home() {
         <div className="container">
           <div className="section__head">
             <h2 id="styles-h">Fifteen styles to start from</h2>
-            <p>Hover to preview. Every style is a starting point – change the font, colours, rhythm and sound to make it yours.</p>
+            <p>
+              Hover to preview. Every style is a starting point – change the font, colours, rhythm and sound to make it yours.
+            </p>
           </div>
           <TemplateGrid limit={8} />
           <p className="section__more">
@@ -109,8 +145,8 @@ export default function Home() {
           <div className="section__head">
             <h2 id="tips-h">Four habits of match cuts that land</h2>
             <p>
-              The effect is simple; doing it well comes down to a few choices. These are the ones that make the biggest difference.
-              The <Link href="/guides/how-to-make-a-text-match-cut">step-by-step tutorial</Link> goes deeper.
+              The effect is simple; doing it well comes down to a few choices. These are the ones that make the biggest
+              difference. The <Link href="/guides/how-to-make-a-text-match-cut">step-by-step tutorial</Link> goes deeper.
             </p>
           </div>
           <dl className="uses uses--grid">
@@ -128,9 +164,7 @@ export default function Home() {
         <div className="container split">
           <div>
             <h2 id="use-h">What creators use it for</h2>
-            <p className="muted">
-              A match cut is punctuation, not prose. It works best at the moments you want remembered.
-            </p>
+            <p className="muted">A match cut is punctuation, not prose. It works best at the moments you want remembered.</p>
           </div>
           <dl className="uses">
             {uses.map((u) => (
@@ -153,8 +187,8 @@ export default function Home() {
               font and surrounding sentences change several times a second.
             </p>
             <p>
-              Because the eye is drawn to the only thing that doesn’t move, the focal word lands with unusual force. That is why the
-              effect has become a staple opener on short-form video.{' '}
+              Because the eye is drawn to the only thing that doesn’t move, the focal word lands with unusual force. That is why
+              the effect has become a staple opener on short-form video.{' '}
               <Link href="/guides/what-is-a-text-match-cut">Read the full explainer</Link>.
             </p>
           </div>
@@ -162,8 +196,8 @@ export default function Home() {
             <h2>Private by design</h2>
             <p>
               Most video tools upload your project to render it. TextSnapy doesn’t. Every frame is drawn on a canvas in your
-              browser and encoded with your device’s own video encoder, so your words stay on your device and exports don’t wait in
-              a queue.
+              browser and encoded with your device’s own video encoder, so your words stay on your device and exports don’t wait
+              in a queue.
             </p>
             <p>
               Your latest design is saved locally so a refresh never loses work. <Link href="/privacy">How we handle data</Link>.
@@ -182,7 +216,7 @@ export default function Home() {
               <li key={t.slug}>
                 <Link href={`/${t.slug}`}>
                   <strong>{t.title}</strong>
-                  <span>{t.lede.split('. ')[0]}.</span>
+                  <span>{firstSentence(t.lede)}</span>
                 </Link>
               </li>
             ))}

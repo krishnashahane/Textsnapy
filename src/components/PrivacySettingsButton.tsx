@@ -1,47 +1,72 @@
 'use client'
 
-import { useEffect } from 'react'
+import Link from 'next/link'
+import { useEffect, useState } from 'react'
+
+type TcfData = { gdprApplies?: boolean }
+type FcCallback = (() => void) | Record<string, () => void>
 
 declare global {
   interface Window {
-    googlefc?: { callbackQueue?: (() => void)[]; showRevocationMessage?: () => void }
+    googlefc?: {
+      callbackQueue?: { push: (cb: FcCallback) => unknown }
+      showRevocationMessage?: () => void
+    }
+    __tcfapi?: (command: string, version: number, cb: (data: TcfData | null, success: boolean) => void) => void
   }
 }
 
 const HASH = '#privacy-settings'
+/** How long to wait for Google's consent tool before telling a visitor that no message applies. */
+const WAIT = 6000
 
-/** Queue Google's "change consent" message; it runs as soon as the consent tool is ready. */
-function queueRevocation() {
-  const fc = (window.googlefc = window.googlefc || {})
-  fc.callbackQueue = fc.callbackQueue || []
-  fc.callbackQueue.push(() => window.googlefc?.showRevocationMessage?.())
+/** Runs once Google's consent API is ready. Never runs if no message is published or it is blocked. */
+function whenConsentReady(run: () => void) {
+  const fc = (window.googlefc ??= {})
+  const queue = (fc.callbackQueue ??= [] as FcCallback[])
+  queue.push({ CONSENT_API_READY: run })
 }
 
-const pageHasConsentTool = () => !!document.querySelector('script[src*="adsbygoogle.js"]')
+const reopen = () => whenConsentReady(() => window.googlefc?.showRevocationMessage?.())
 
 /**
- * Re-opens Google's consent message (AdSense Privacy & messaging, a Google-certified CMP) so
- * visitors in the EEA, UK and Switzerland can change or withdraw consent at any time.
- * Pages without ads don't load the consent tool, so there the button hops to the homepage,
- * which opens the message on arrival.
+ * "Privacy & cookie settings". A plain link to the Cookie Policy, which becomes a button that re-opens
+ * Google's consent message once Google confirms that one applies to this visitor. It is never a dead control.
+ * The Cookie Policy links to /#privacy-settings, which opens the message on arrival.
  */
 export default function PrivacySettingsButton() {
+  const [applies, setApplies] = useState(false)
+
   useEffect(() => {
-    if (location.hash !== HASH || !pageHasConsentTool()) return
-    history.replaceState(null, '', location.pathname + location.search)
-    queueRevocation()
+    if (!document.querySelector('script[src*="adsbygoogle.js"]')) return
+    let live = true
+    let wanted = location.hash === HASH
+    if (wanted) history.replaceState(null, '', location.pathname + location.search)
+    whenConsentReady(() =>
+      window.__tcfapi?.('addEventListener', 0, (data, ok) => {
+        if (!live) return
+        const yes = ok && data?.gdprApplies === true
+        setApplies(yes)
+        if (yes && wanted) {
+          wanted = false
+          reopen()
+        }
+      }),
+    )
+    const timer = setTimeout(() => {
+      if (live && wanted) location.replace('/cookies#no-message')
+    }, WAIT)
+    return () => {
+      live = false
+      clearTimeout(timer)
+    }
   }, [])
 
-  const open = () => {
-    if (pageHasConsentTool()) queueRevocation()
-    // A full load on purpose: the footer persists across client navigations, so only a fresh page runs the effect above.
-    // eslint-disable-next-line @next/next/no-location-assign-relative-destination
-    else location.assign(`/${HASH}`)
-  }
-
-  return (
-    <button type="button" className="link-button" onClick={open}>
+  return applies ? (
+    <button type="button" className="link-button" onClick={reopen}>
       Privacy &amp; cookie settings
     </button>
+  ) : (
+    <Link href="/cookies#your-choices">Privacy &amp; cookie settings</Link>
   )
 }

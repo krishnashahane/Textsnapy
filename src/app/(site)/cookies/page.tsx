@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import LegalPage from '@/components/LegalPage'
-import PrivacySettingsButton from '@/components/PrivacySettingsButton'
 import { pageMeta } from '@/lib/meta'
 
 export const metadata = pageMeta({
@@ -12,7 +11,10 @@ export const metadata = pageMeta({
 export default function CookiesPage() {
   return (
     <LegalPage title="Cookie Policy" path="/cookies">
-      <p className="lede">TextSnapy itself sets no cookies. This page explains the browser storage it uses and the cookies Google sets for advertising.</p>
+      <p className="lede">
+        TextSnapy itself sets no cookies. This page explains the browser storage it uses and the cookies Google sets for
+        advertising.
+      </p>
       <h2>What we use</h2>
       <div className="table-wrap">
         <table>
@@ -45,13 +47,16 @@ export default function CookiesPage() {
         </table>
       </div>
       <h2>Analytics</h2>
-      <p>We use Vercel Web Analytics, which sets no cookies and does not track you across websites. Any other analytics we use are cookieless too, and all are skipped when your browser sends Do Not Track or Global Privacy Control.</p>
+      <p>
+        We use Vercel Web Analytics, which sets no cookies and does not track you across websites. Any other analytics we use are
+        cookieless too, and all are skipped when your browser sends Do Not Track or Global Privacy Control.
+      </p>
       <h2>Advertising cookies</h2>
       <p>
-        The site uses Google AdSense. Google and its partners may set third-party cookies to serve, measure and (where you
-        consent) personalise ads, and to prevent fraud. In the EEA, UK and Switzerland, a consent message will ask for your choice before these are used,
-        and you can change your choice at any time with <PrivacySettingsButton /> in the site footer. You can opt out of
-        personalised ads at{' '}
+        The site uses Google AdSense on its homepage, templates, examples, FAQ, About page, guides and tool pages. The full editor
+        page, contact page, legal pages and error pages do not load ads. Google and its partners may set third-party cookies to
+        serve, measure and (where you consent) personalise ads, and to prevent fraud. In the EEA, UK and Switzerland, a consent
+        message will ask for your choice before these are used. You can opt out of personalised ads at{' '}
         <a href="https://adssettings.google.com" rel="noopener noreferrer" target="_blank">
           Google Ad Settings
         </a>
@@ -59,8 +64,18 @@ export default function CookiesPage() {
         <a href="https://policies.google.com/technologies/partner-sites" rel="noopener noreferrer" target="_blank">
           How Google uses information from sites that use its services
         </a>
-        . More detail is in the{' '}
-        <Link href="/privacy">Privacy Policy</Link>.
+        . More detail is in the <Link href="/privacy">Privacy Policy</Link>.
+      </p>
+      <h2 id="your-choices">Changing your ad consent</h2>
+      <p>
+        If you were shown Google’s consent message, you can change or withdraw your choice at any time.{' '}
+        {/* A full page load on purpose: the homepage opens the message on arrival. */}
+        {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
+        <a href="/#privacy-settings">Re-open the consent message</a>. This takes you to the homepage, where the message opens.
+      </p>
+      <p id="no-message" className="notice">
+        Brought back here? Then no consent message applies to your visit. Google shows it only in regions that require one, and an
+        ad blocker can also stop it. You can still opt out of personalised ads with the link above.
       </p>
       <h2>Controlling storage</h2>
       <p>

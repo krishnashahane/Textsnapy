@@ -1,12 +1,14 @@
 import AdSenseLoader from '@/components/AdSenseLoader'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
-import AdSlot from '@/components/AdSlot'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import CtaBand from '@/components/CtaBand'
 import EditorLoader from '@/components/EditorLoader'
 import Faq from '@/components/Faq'
+import ToolDemo from '@/components/ToolDemo'
+import { DEMOS } from '@/content/demos'
 import { GUIDES } from '@/content/guides'
+import { TOOL_EVIDENCE } from '@/content/evidence'
 import { TOOL_MORE } from '@/content/more'
 import { TOOL_MAP, TOOLS } from '@/content/tools'
 import { pageMeta } from '@/lib/meta'
@@ -20,7 +22,11 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<'/[tool]'>) {
   const t = TOOL_MAP.get((await params).tool)
   if (!t) return {}
-  return pageMeta({ title: t.metaTitle, description: t.description, path: `/${t.slug}` })
+  return pageMeta({
+    title: t.metaTitle,
+    description: t.description,
+    path: `/${t.slug}`,
+  })
 }
 
 export default async function ToolPage({ params }: PageProps<'/[tool]'>) {
@@ -37,15 +43,17 @@ export default async function ToolPage({ params }: PageProps<'/[tool]'>) {
           <p className="lede">{t.lede}</p>
         </header>
         <EditorLoader initialTemplate={t.template} headingLevel={2} />
+        {DEMOS[t.slug] && <ToolDemo demo={DEMOS[t.slug]!} />}
         <div className="article-layout section">
           <article className="prose">
-            {[...t.sections, ...(TOOL_MORE[t.slug] ?? [])].map((s) => (
-              <section key={s.h}>
-                <h2>{s.h}</h2>
-                {s.body}
-              </section>
-            ))}
-            <AdSlot name="article" />
+            {[...t.sections, ...(TOOL_EVIDENCE[t.slug] ? [TOOL_EVIDENCE[t.slug]!] : []), ...(TOOL_MORE[t.slug] ?? [])].map(
+              (s) => (
+                <section key={s.h}>
+                  <h2>{s.h}</h2>
+                  {s.body}
+                </section>
+              ),
+            )}
             <section>
               <h2>Frequently asked</h2>
               <Faq items={t.faq} />
