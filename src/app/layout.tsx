@@ -5,7 +5,7 @@ import SiteHeader from '@/components/SiteHeader'
 import VercelAnalytics from '@/components/VercelAnalytics'
 import { ads, adsenseSrc } from '@/lib/ads'
 import { sans, serif } from '@/lib/uiFonts'
-import { site } from '@/lib/site'
+import { creator, site } from '@/lib/site'
 import './globals.css'
 
 export const metadata: Metadata = {
@@ -13,10 +13,13 @@ export const metadata: Metadata = {
   title: { default: 'TextSnapy – Free Text Match Cut Generator', template: '%s | TextSnapy' },
   description: site.description,
   applicationName: site.name,
+  authors: [{ name: creator.name, url: '/about' }],
+  creator: creator.name,
+  publisher: site.name,
   alternates: { canonical: '/' },
   openGraph: { type: 'website', siteName: site.name, locale: 'en_US', url: '/' },
   twitter: { card: 'summary_large_image' },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
   formatDetection: { telephone: false, email: false, address: false },
   ...(adsenseSrc && { other: { 'google-adsense-account': ads.client } }),
 }

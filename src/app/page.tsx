@@ -9,7 +9,8 @@ import { HOME_FAQ } from '@/content/faq'
 import { HOME_TIPS } from '@/content/more'
 import { TOOLS } from '@/content/tools'
 import { pageMeta } from '@/lib/meta'
-import { absoluteUrl, site } from '@/lib/site'
+import { appSchema, organizationSchema, websiteSchema } from '@/lib/schema'
+import { site } from '@/lib/site'
 
 export const metadata = pageMeta({
   title: 'TextSnapy – Free Text Match Cut Generator for Reels, Shorts & TikTok',
@@ -36,30 +37,10 @@ export default function Home() {
   return (
     <>
       <AdSenseLoader />
-      <JsonLd
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'WebSite',
-          name: site.name,
-          url: absoluteUrl('/'),
-          publisher: { '@type': 'Organization', name: site.name, url: absoluteUrl('/'), logo: absoluteUrl('/icon.svg') },
-        }}
-      />
-      <JsonLd
-        data={{
-          '@context': 'https://schema.org',
-          '@type': 'WebApplication',
-          name: site.name,
-          url: absoluteUrl('/'),
-          description: site.description,
-          applicationCategory: 'MultimediaApplication',
-          operatingSystem: 'Any (web browser)',
-          browserRequirements: 'Requires a modern browser with JavaScript and Canvas support.',
-          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-        }}
-      />
+      <JsonLd data={{ '@context': 'https://schema.org', '@graph': [websiteSchema, organizationSchema, appSchema] }} />
       <section className="hero">
         <div className="container hero__inner">
+          <p className="hero__eyebrow">TextSnapy – the free text match cut generator</p>
           <h1 className="hero__title">
             One word holds still.
             <br />
