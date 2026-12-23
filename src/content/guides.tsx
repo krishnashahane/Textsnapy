@@ -23,23 +23,23 @@ export const GUIDES: Guide[] = [
     body: (
       <>
         <p>
-          A <strong>text match cut</strong> is a short, fast sequence of frames in which a single word or phrase stays in exactly the
-          same position on screen while everything around it – the page, the font, the surrounding sentences, sometimes the colours –
-          changes on every cut. The viewer’s eye fixes on the one element that doesn’t move, so that word is read, felt and
-          remembered.
+          A <strong>text match cut</strong> is a short, fast sequence of frames in which a single word or phrase stays in exactly
+          the same position on screen while everything around it – the page, the font, the surrounding sentences, sometimes the
+          colours – changes on every cut. The viewer’s eye fixes on the one element that doesn’t move, so that word is read, felt
+          and remembered.
         </p>
 
         <h2>Where the idea comes from</h2>
         <p>
-          In film editing, a <em>match cut</em> joins two shots that share a shape, movement or composition, so the transition feels
-          continuous even though the scene has changed. Classic examples match a spinning object to a planet, or a closing door to a
-          closing eye. The text version applies the same principle to typography: the shared element is a word, held in the same
-          spot, and the “scenes” are pages of different text.
+          In film editing, a <em>match cut</em> joins two shots that share a shape, movement or composition, so the transition
+          feels continuous even though the scene has changed. Classic examples match a spinning object to a planet, or a closing
+          door to a closing eye. The text version applies the same principle to typography: the shared element is a word, held in
+          the same spot, and the “scenes” are pages of different text.
         </p>
         <p>
           The effect became popular on short-form video because it is both legible on a phone and quick to grab attention. It
-          communicates a single idea in under a second, which is roughly how long a viewer gives a video before deciding whether to
-          keep watching.
+          communicates a single idea in under a second, which is roughly how long a viewer gives a video before deciding whether
+          to keep watching.
         </p>
 
         <h2>Why it works</h2>
@@ -49,23 +49,24 @@ export const GUIDES: Guide[] = [
             element becomes the anomaly – and anomalies get attention.
           </li>
           <li>
-            <strong>Repetition without boredom.</strong> The viewer sees the same word ten or twenty times in a few seconds, but in a
-            new context each time, so it doesn’t feel repetitive.
+            <strong>Repetition without boredom.</strong> The viewer sees the same word ten or twenty times in a few seconds, but
+            in a new context each time, so it doesn’t feel repetitive.
           </li>
           <li>
-            <strong>Implied scale.</strong> Seeing a word appear across “many” documents suggests it is everywhere – in the news, in
-            the archive, in every conversation.
+            <strong>Implied scale.</strong> Seeing a word appear across “many” documents suggests it is everywhere – in the news,
+            in the archive, in every conversation.
           </li>
         </ul>
 
         <h2>The anatomy of a good one</h2>
         <ol>
           <li>
-            <strong>An anchor point.</strong> The focal word’s centre never moves. Even when the camera zooms, it zooms around that
-            point.
+            <strong>An anchor point.</strong> The focal word’s centre never moves. Even when the camera zooms, it zooms around
+            that point.
           </li>
           <li>
-            <strong>A consistent focal style.</strong> Same font, same size, same highlight on every frame. Only the context changes.
+            <strong>A consistent focal style.</strong> Same font, same size, same highlight on every frame. Only the context
+            changes.
           </li>
           <li>
             <strong>Believable context.</strong> Surrounding text that looks like it belongs – columns for a newspaper look, a
@@ -75,8 +76,8 @@ export const GUIDES: Guide[] = [
             <strong>Rhythm.</strong> A steady cut rate, often synced to music, between about 4 and 12 cuts per second.
           </li>
           <li>
-            <strong>A landing.</strong> Many versions end by clearing everything except the word, giving the viewer a beat to read it
-            on its own.
+            <strong>A landing.</strong> Many versions end by clearing everything except the word, giving the viewer a beat to read
+            it on its own.
           </li>
         </ol>
 
@@ -87,9 +88,9 @@ export const GUIDES: Guide[] = [
           moves fast, use it as a moment within a video rather than for minutes at a time.
         </p>
         <p>
-          Ready to try it? The <Link href="/text-match-cut-generator">text match cut generator</Link> builds one from a single line
-          of text, or read <Link href="/guides/how-to-make-a-text-match-cut">how to make a text match cut</Link> for a step-by-step
-          walkthrough.
+          Ready to try it? The <Link href="/text-match-cut-generator">text match cut generator</Link> builds one from a single
+          line of text, or read <Link href="/guides/how-to-make-a-text-match-cut">how to make a text match cut</Link> for a
+          step-by-step walkthrough.
         </p>
       </>
     ),
@@ -111,8 +112,8 @@ export const GUIDES: Guide[] = [
 
         <h2>1. Start with one sentence</h2>
         <p>
-          Write the line you want viewers to remember. Good candidates are a hook (“Nobody tells you this about renting”), a thesis
-          (“Every empire falls the same way”) or a product line (“Introducing Aurora”). Paste it into the text box in the{' '}
+          Write the line you want viewers to remember. Good candidates are a hook (“Nobody tells you this about renting”), a
+          thesis (“Every empire falls the same way”) or a product line (“Introducing Aurora”). Paste it into the text box in the{' '}
           <Link href="/create">editor</Link>.
         </p>
         <p>
@@ -123,14 +124,14 @@ export const GUIDES: Guide[] = [
         <h2>2. Choose the focal word</h2>
         <p>
           TextSnapy suggests a word automatically – it ignores filler words like “the” and “with”, and prefers names, numbers and
-          words near the end of the sentence, where the payoff usually sits. Tap any word in your sentence to choose it instead, or
-          shift-click to select a short phrase of up to four words. You can also type a word that isn’t in the sentence at all.
+          words near the end of the sentence, where the payoff usually sits. Tap any word in your sentence to choose it instead,
+          or shift-click to select a short phrase of up to four words. You can also type a word that isn’t in the sentence at all.
         </p>
 
         <h2>3. Pick a style</h2>
         <p>
-          Styles are complete starting points: font, layout, colours, motion and sound. Choosing one keeps your text and focal word
-          and restyles everything else. A few pairings to start with:
+          Styles are complete starting points: font, layout, colours, motion and sound. Choosing one keeps your text and focal
+          word and restyles everything else. A few pairings to start with:
         </p>
         <ul>
           <li>History, true crime or explainers → Documentary or Mystery</li>
@@ -154,9 +155,10 @@ export const GUIDES: Guide[] = [
 
         <h2>6. Export and post</h2>
         <p>
-          Press <em>Export video</em>. Rendering happens on your device; on most computers a five-second 1080p clip takes a few
-          seconds. Download the MP4, or on mobile use <em>Share video</em> to send it straight to an app. The{' '}
-          <Link href="/guides/reels-shorts-tiktok-workflow">posting workflow guide</Link> covers each platform.
+          Press <em>Export video</em>. Rendering happens on your device; a five-second 1080p clip took one to two seconds on the
+          recent Mac used for this guide, and older devices take longer. Download the MP4, or on mobile use <em>Share video</em>{' '}
+          to send it straight to an app. The <Link href="/guides/reels-shorts-tiktok-workflow">posting workflow guide</Link>{' '}
+          covers each platform.
         </p>
 
         <h2>Doing it manually (for comparison)</h2>
@@ -168,7 +170,9 @@ export const GUIDES: Guide[] = [
             word overlaps the locked one exactly. A guide or ruler helps.
           </li>
           <li>Trim every background layer to the same length – for example 3 frames at 30 fps for 10 cuts per second.</li>
-          <li>Hide the focal word inside each background layer (or cover it with the locked layer) so the alignment is perfect.</li>
+          <li>
+            Hide the focal word inside each background layer (or cover it with the locked layer) so the alignment is perfect.
+          </li>
           <li>Add keyframed scale to the whole stack, anchored on the word, for the push-in.</li>
         </ol>
         <p>
@@ -198,27 +202,27 @@ export const GUIDES: Guide[] = [
         <p>
           Every frame starts from an anchor point – by default the centre of the frame, adjustable with the position sliders. The
           renderer measures the focal word in its font and size, then places it so the middle of the word sits exactly on the
-          anchor. Because the word is drawn with the same font, size and highlight on every frame, its pixels are identical from cut
-          to cut.
+          anchor. Because the word is drawn with the same font, size and highlight on every frame, its pixels are identical from
+          cut to cut.
         </p>
 
         <h2>Building context around it</h2>
         <p>
-          Next, the renderer fills the rest of the frame. On the focal line, words flow outward: leftwards from just before the focal
-          word and rightwards from just after it, so the gaps look like ordinary word spacing. Other lines start at random offsets
-          so each page looks different. The words come from your text first, then from filler copy written for each style.
+          Next, the renderer fills the rest of the frame. On the focal line, words flow outward: leftwards from just before the
+          focal word and rightwards from just after it, so the gaps look like ordinary word spacing. Other lines start at random
+          offsets so each page looks different. The words come from your text first, then from filler copy written for each style.
         </p>
         <p>
           A seeded random number generator makes every choice – which words, which font, where a line starts. The same seed always
-          produces the same frames, which is why the exported video matches the preview exactly, and why <em>Regenerate</em> (which
-          changes the seed) gives you a fresh set of pages.
+          produces the same frames, which is why the exported video matches the preview exactly, and why <em>Regenerate</em>{' '}
+          (which changes the seed) gives you a fresh set of pages.
         </p>
 
         <h2>Making it fast enough to preview</h2>
         <p>
           Drawing a page of text is cheap, but blurring it is not. So the background of each cut is drawn once into an off-screen
-          layer and reused for every frame until the next cut. Each frame then only composites that layer, draws the focal word and
-          applies the zoom or transition. That keeps the preview smooth on phones.
+          layer and reused for every frame until the next cut. Each frame then only composites that layer, draws the focal word
+          and applies the zoom or transition. That keeps the preview smooth on phones.
         </p>
 
         <h2>Zoom without losing the match</h2>
@@ -234,7 +238,7 @@ export const GUIDES: Guide[] = [
           <li>
             <strong>WebCodecs.</strong> In browsers that support it, each frame is rendered at full resolution, handed to the
             browser’s built-in H.264 (or VP9) encoder, and written into an MP4 or WebM container with the open-source Mediabunny
-            library. This runs faster than real time and is frame-accurate.
+            library. On recent computers this is faster than real time, and it is frame-accurate.
           </li>
           <li>
             <strong>MediaRecorder.</strong> Older browsers record the canvas in real time instead. It works, but the tab needs to
@@ -248,8 +252,8 @@ export const GUIDES: Guide[] = [
 
         <h2>Why nothing is uploaded</h2>
         <p>
-          All of the above happens in your browser tab. There is no server-side rendering queue, which is why TextSnapy can be free
-          without accounts or upload limits, and why your text stays private.
+          All of the above happens in your browser tab. There is no server-side rendering queue, which is why TextSnapy can be
+          free without accounts or upload limits, and why your text stays private.
         </p>
       </>
     ),
@@ -280,8 +284,8 @@ export const GUIDES: Guide[] = [
             <Link href="/create?t=mystery">Mystery</Link>
           </li>
           <li>
-            <strong>Chapter titles.</strong> Use 16:9 and the same style for every chapter of a long video so they feel like a set.{' '}
-            <Link href="/create?t=cinematic">Cinematic</Link>
+            <strong>Chapter titles.</strong> Use 16:9 and the same style for every chapter of a long video so they feel like a
+            set. <Link href="/create?t=cinematic">Cinematic</Link>
           </li>
         </ol>
 
@@ -320,14 +324,16 @@ export const GUIDES: Guide[] = [
         <h2>For social-first creators</h2>
         <ol start={10}>
           <li>
-            <strong>POV hooks.</strong> “POV: it’s 3am and…” with the time locked in place. <Link href="/create?t=meme">Meme</Link>
+            <strong>POV hooks.</strong> “POV: it’s 3am and…” with the time locked in place.{' '}
+            <Link href="/create?t=meme">Meme</Link>
           </li>
           <li>
             <strong>Game update recap.</strong> Lock the season or patch name; shake on every cut.{' '}
             <Link href="/create?t=gaming">Gaming</Link>
           </li>
           <li>
-            <strong>Match-day graphic.</strong> Opponent, score or “FINAL” in team colours. <Link href="/create?t=sports">Sports</Link>
+            <strong>Match-day graphic.</strong> Opponent, score or “FINAL” in team colours.{' '}
+            <Link href="/create?t=sports">Sports</Link>
           </li>
         </ol>
 
@@ -367,8 +373,8 @@ export const GUIDES: Guide[] = [
             <strong>Frame rate:</strong> 30 fps unless you use 10+ cuts per second, in which case try 60.
           </li>
           <li>
-            <strong>File type:</strong> MP4 (H.264). If your browser can only produce WebM, re-export from Chrome, Edge or Safari for
-            Instagram and TikTok. YouTube accepts both.
+            <strong>File type:</strong> MP4 (H.264). If your browser can only produce WebM, re-export from Chrome, Edge or Safari
+            for Instagram and TikTok. YouTube accepts both.
           </li>
           <li>
             <strong>Position:</strong> keep the focal word in the middle third. All three apps place text and buttons along the
@@ -379,8 +385,8 @@ export const GUIDES: Guide[] = [
         <h2>Getting the file to your phone</h2>
         <p>
           If you made the video on your phone, tap <em>Share video</em> after export to open the system share sheet and send it
-          directly to the app, or save it to Photos/Gallery first. If you made it on a computer, download the MP4 and either upload
-          from the platform’s website or move it to your phone with AirDrop, Nearby Share or a cloud drive.
+          directly to the app, or save it to Photos/Gallery first. If you made it on a computer, download the MP4 and either
+          upload from the platform’s website or move it to your phone with AirDrop, Nearby Share or a cloud drive.
         </p>
 
         <h2>Instagram Reels</h2>
@@ -394,7 +400,9 @@ export const GUIDES: Guide[] = [
         <ol>
           <li>Upload from the YouTube app (Create → Upload a video) or YouTube Studio on desktop.</li>
           <li>Videos that are vertical and three minutes or shorter are treated as Shorts automatically.</li>
-          <li>Add sound in the Shorts editor if you exported without one. Turn on <em>Finish on the word</em> for a cleaner loop.</li>
+          <li>
+            Add sound in the Shorts editor if you exported without one. Turn on <em>Finish on the word</em> for a cleaner loop.
+          </li>
         </ol>
 
         <h2>TikTok</h2>

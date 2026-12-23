@@ -30,14 +30,14 @@ export const TOOLS: Tool[] = [
         body: (
           <>
             <p>
-              A text match cut is a rapid sequence of frames – pages, headlines, captions – where one word sits in exactly the same
-              place on every frame. Everything else changes. Because your eye locks onto the only thing that doesn’t move, that word
-              lands with far more weight than it would as a plain caption.
+              A text match cut is a rapid sequence of frames – pages, headlines, captions – where one word sits in exactly the
+              same place on every frame. Everything else changes. Because your eye locks onto the only thing that doesn’t move,
+              that word lands with far more weight than it would as a plain caption.
             </p>
             <p>
               Doing this by hand in a video editor means building dozens of text layers and nudging each one until the focal word
-              lines up to the pixel. This generator does the alignment for you: it measures the focal word in the chosen font, pins
-              its centre to a fixed anchor point, and flows surrounding words out to the left and right of it on every cut.
+              lines up to the pixel. This generator does the alignment for you: it measures the focal word in the chosen font,
+              pins its centre to a fixed anchor point, and flows surrounding words out to the left and right of it on every cut.
             </p>
           </>
         ),
@@ -47,16 +47,17 @@ export const TOOLS: Tool[] = [
         body: (
           <ol>
             <li>
-              <strong>Write your line.</strong> Paste a quote, hook or script line. Your own words are used to fill the background,
-              so the video stays on-topic.
+              <strong>Write your line.</strong> Paste a quote, hook or script line. Your own words are used to fill the
+              background, so the video stays on-topic.
             </li>
             <li>
               <strong>Lock the focal word.</strong> TextSnapy suggests one automatically (it skips filler words and favours names,
-              numbers and the payoff at the end of a sentence). Tap any other word to change it, or shift-click for a short phrase.
+              numbers and the payoff at the end of a sentence). Tap any other word to change it, or shift-click for a short
+              phrase.
             </li>
             <li>
-              <strong>Pick a style.</strong> Fifteen starting points cover documentary, news, finance, sports, luxury and more. Every
-              setting stays editable.
+              <strong>Pick a style.</strong> Fifteen starting points cover documentary, news, finance, sports, luxury and more.
+              Every setting stays editable.
             </li>
             <li>
               <strong>Export.</strong> Choose 720p or 1080p, 30 or 60 fps, and download an MP4 (or WebM in browsers that can’t
@@ -86,8 +87,8 @@ export const TOOLS: Tool[] = [
               </li>
             </ul>
             <p>
-              Avoid very long words in vertical video: at large sizes they can run into the edges of a 9:16 frame. If that happens,
-              reduce <em>Size</em> in the Type tab or switch to a condensed font such as Anton or Bebas Neue.
+              Avoid very long words in vertical video: at large sizes they can run into the edges of a 9:16 frame. If that
+              happens, reduce <em>Size</em> in the Type tab or switch to a condensed font such as Anton or Bebas Neue.
             </p>
           </>
         ),
@@ -103,8 +104,8 @@ export const TOOLS: Tool[] = [
               anchor.
             </p>
             <p>
-              If you want to sync cuts to music, the <Link href="/kinetic-typography-generator">kinetic typography guide</Link> has
-              a simple tempo-to-cut-rate table.
+              If you want to sync cuts to music, the <Link href="/kinetic-typography-generator">kinetic typography guide</Link>{' '}
+              has a simple tempo-to-cut-rate table.
             </p>
           </>
         ),
@@ -199,8 +200,9 @@ export const TOOLS: Tool[] = [
               </table>
             </div>
             <p>
-              The cut-rate slider uses whole numbers, so pick the closest value and line up the first cut with the downbeat when you
-              place the clip in your editor. Over a 4–6 second clip, a fraction of a cut per second of drift is not noticeable.
+              The cut-rate slider uses whole numbers, so pick the closest value and line up the first cut with the downbeat when
+              you place the clip in your editor. Over a 4–6 second clip, a fraction of a cut per second of drift is not
+              noticeable.
             </p>
           </>
         ),
@@ -213,15 +215,15 @@ export const TOOLS: Tool[] = [
               <strong>Hard cut</strong> – the purest version. Best with a strong beat or voice-over.
             </li>
             <li>
-              <strong>Punch in</strong> – a quick scale bump on each cut. Adds energy without visual noise; great for motivation and
-              sports.
+              <strong>Punch in</strong> – a quick scale bump on each cut. Adds energy without visual noise; great for motivation
+              and sports.
             </li>
             <li>
               <strong>Shake</strong> – short camera jitter. Use sparingly: gaming, memes, dramatic reveals.
             </li>
             <li>
-              <strong>Dip</strong> – the outgoing page fades towards the background while the focal word stays solid. Calmer; suits
-              luxury, cinematic and aesthetic styles.
+              <strong>Dip</strong> – the outgoing page fades towards the background while the focal word stays solid. Calmer;
+              suits luxury, cinematic and aesthetic styles.
             </li>
             <li>
               <strong>Flash</strong> – a white flash on each cut. Keep the cut rate at 3 per second or lower; faster flashing can
@@ -234,9 +236,9 @@ export const TOOLS: Tool[] = [
         h: 'Keeping it readable',
         body: (
           <p>
-            Movement competes with reading. If your audience needs to read the background (a documentary page, a fake-but-plausible
-            memo), slow the cut rate down to 4–5 and keep zoom low. If the background is only texture, raise the cut rate, add blur
-            and lower the background opacity so the focal word wins.
+            Movement competes with reading. If your audience needs to read the background (a documentary page, a passage of your
+            script), slow the cut rate down to 4–5 and keep zoom low. If the background is only texture, raise the cut rate, add
+            blur and lower the background opacity so the focal word wins.
           </p>
         ),
       },
@@ -286,8 +288,8 @@ export const TOOLS: Tool[] = [
                 <strong>Headlines</strong> – one or two lines of large, heavy type at varying sizes.
               </li>
               <li>
-                <strong>Body columns</strong> – two to four narrow columns of small text with vertical rules between them, the way a
-                broadsheet sets copy.
+                <strong>Body columns</strong> – two to four narrow columns of small text with vertical rules between them, the way
+                a broadsheet sets copy.
               </li>
               <li>
                 <strong>Rules</strong> – thin horizontal lines that separate stories, plus a ruled band around your focal line.
@@ -302,7 +304,7 @@ export const TOOLS: Tool[] = [
         ),
       },
       {
-        h: 'Getting an authentic print feel',
+        h: 'Getting a printed look',
         body: (
           <ul>
             <li>
@@ -356,8 +358,8 @@ export const TOOLS: Tool[] = [
         body: (
           <p>
             Documentary editors often cut between scanned letters, reports and clippings while the narration names a single person
-            or place. The documentary template recreates that rhythm: each cut is a new “document”, your key word stays highlighted
-            in the same spot, and the background is just legible enough to feel like evidence.
+            or place. The documentary template recreates that rhythm: each cut is a new “document”, your key word stays
+            highlighted in the same spot, and the background is just legible enough to feel like evidence.
           </p>
         ),
       },
@@ -426,9 +428,9 @@ export const TOOLS: Tool[] = [
         h: 'Format and length',
         body: (
           <p>
-            Reels are vertical. Export at <strong>9:16, 1080p</strong> and you get a 1080×1920 MP4, which Instagram accepts without
-            re-cropping. As an opener, keep the text effect short – three to five seconds – and cut straight into your main clip, or
-            use it as the whole Reel with a trending sound added inside Instagram.
+            Reels are vertical. Export at <strong>9:16, 1080p</strong> and you get a 1080×1920 MP4, which Instagram accepts
+            without re-cropping. As an opener, keep the text effect short – three to five seconds – and cut straight into your
+            main clip, or use it as the whole Reel with a trending sound added inside Instagram.
           </p>
         ),
       },
@@ -437,14 +439,15 @@ export const TOOLS: Tool[] = [
         body: (
           <>
             <p>
-              Instagram overlays your caption, username and audio label along the bottom of a Reel, and the like/comment/share column
-              down the right-hand side. Exact sizes change with app versions and phone shapes, so treat these as rough guides:
+              Instagram overlays your caption, username and audio label along the bottom of a Reel, and the like/comment/share
+              column down the right-hand side. Exact sizes change with app versions and phone shapes, so treat these as rough
+              guides:
             </p>
             <ul>
               <li>Keep the focal word roughly in the middle third of the frame vertically.</li>
               <li>
-                Avoid the bottom fifth of the frame, and give the right edge some breathing room – a <em>Horizontal position</em> of
-                45–50% works well.
+                Avoid the bottom fifth of the frame, and give the right edge some breathing room – a <em>Horizontal position</em>{' '}
+                of 45–50% works well.
               </li>
               <li>The optional TextSnapy credit sits above the bottom overlay on vertical exports, so it isn’t hidden.</li>
             </ul>
@@ -506,17 +509,15 @@ export const TOOLS: Tool[] = [
         h: 'Hooks, intros and loops',
         body: (
           <>
-            <p>
-              Shorts autoplay and loop, so the first frame and the last frame both matter. Two techniques help:
-            </p>
+            <p>Shorts autoplay and loop, so the first frame and the last frame both matter. Two techniques help:</p>
             <ul>
               <li>
-                <strong>Finish on the word.</strong> With this setting on, the last beat holds the focal word alone. When the Short
-                loops back to the busy first frame, the word is already in place, so the loop feels intentional.
+                <strong>Finish on the word.</strong> With this setting on, the last beat holds the focal word alone. When the
+                Short loops back to the busy first frame, the word is already in place, so the loop feels intentional.
               </li>
               <li>
-                <strong>Use the same template for a series.</strong> Copy the shareable link once you’ve designed your look; open it
-                for each new episode and just change the text. Viewers start recognising your intro.
+                <strong>Use the same template for a series.</strong> Copy the shareable link once you’ve designed your look; open
+                it for each new episode and just change the text. Viewers start recognising your intro.
               </li>
             </ul>
           </>
@@ -526,9 +527,9 @@ export const TOOLS: Tool[] = [
         h: 'Specs to export',
         body: (
           <p>
-            Choose 9:16 at 1080p. For very fast cut rates, 60 fps keeps each cut crisp. The MP4 uses the H.264 codec, which YouTube
-            processes quickly. Shorts can now be up to three minutes long, but a text-effect hook usually works best at three to six
-            seconds before you cut to the main content.
+            Choose 9:16 at 1080p. For very fast cut rates, 60 fps keeps each cut crisp. The MP4 uses the H.264 codec, which
+            YouTube processes quickly. Shorts can now be up to three minutes long, but a text-effect hook usually works best at
+            three to six seconds before you cut to the main content.
           </p>
         ),
       },
@@ -575,8 +576,8 @@ export const TOOLS: Tool[] = [
         body: (
           <p>
             TextSnapy animates a single idea at a time: one line of text with one anchored word. That constraint is deliberate. It
-            means every control is relevant, the preview is instant, and you can go from a blank page to a finished clip in under a
-            minute. If you need multi-scene titles or character-by-character animation, a full editor like DaVinci Resolve or
+            means every control is relevant, the preview is instant, and you can go from a blank page to a finished clip in under
+            a minute. If you need multi-scene titles or character-by-character animation, a full editor like DaVinci Resolve or
             After Effects is a better tool – and a TextSnapy clip still drops neatly into either.
           </p>
         ),
@@ -586,13 +587,21 @@ export const TOOLS: Tool[] = [
         body: (
           <dl className="deflist">
             <dt>Type</dt>
-            <dd>Font, size, weight, letter spacing, line spacing and case. Mix fonts makes each background line use a different typeface.</dd>
+            <dd>
+              Font, size, weight, letter spacing, line spacing and case. Mix fonts makes each background line use a different
+              typeface.
+            </dd>
             <dt>Layout</dt>
-            <dd>Page (full-bleed lines), Newspaper (columns and headlines) or Caption (a few words around the focal word), plus highlight style and position.</dd>
+            <dd>
+              Page (full-bleed lines), Newspaper (columns and headlines) or Caption (a few words around the focal word), plus
+              highlight style and position.
+            </dd>
             <dt>Colour</dt>
             <dd>Background treatment (solid, paper, vignette, film grain), four colours and optional colour cycling per cut.</dd>
             <dt>Motion</dt>
-            <dd>Cuts per second, duration, zoom, motion speed, background blur, transition and an optional final hold on the word.</dd>
+            <dd>
+              Cuts per second, duration, zoom, motion speed, background blur, transition and an optional final hold on the word.
+            </dd>
             <dt>Sound</dt>
             <dd>Tick, click, typewriter or bass thump on each cut – synthesised in the browser, so it’s royalty-free.</dd>
           </dl>
@@ -602,16 +611,15 @@ export const TOOLS: Tool[] = [
         h: 'Accessibility and comfort',
         body: (
           <>
-            <p>
-              Fast-moving text can be uncomfortable for some viewers. A few habits make your animation easier on everyone:
-            </p>
+            <p>Fast-moving text can be uncomfortable for some viewers. A few habits make your animation easier on everyone:</p>
             <ul>
               <li>Keep high contrast between the focal word and its highlight.</li>
               <li>Avoid flash transitions above three per second – the editor warns you when you get close.</li>
               <li>Repeat the key message in your caption or description so it’s available as plain text to screen readers.</li>
             </ul>
             <p>
-              If your system is set to reduce motion, TextSnapy’s preview starts paused – you can still press play whenever you like.
+              If your system is set to reduce motion, TextSnapy’s preview starts paused – you can still press play whenever you
+              like.
             </p>
           </>
         ),
@@ -620,9 +628,9 @@ export const TOOLS: Tool[] = [
         h: 'Privacy by design',
         body: (
           <p>
-            Your text is rendered to a canvas and encoded into video by your browser. Nothing you type is sent to a server, and your
-            latest design is saved only in your browser’s local storage. See the <Link href="/privacy">privacy policy</Link> for
-            details.
+            Your text is rendered to a canvas and encoded into video by your browser. Nothing you type is sent to a server, and
+            your latest design is saved only in your browser’s local storage. See the <Link href="/privacy">privacy policy</Link>{' '}
+            for details.
           </p>
         ),
       },

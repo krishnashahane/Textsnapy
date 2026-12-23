@@ -18,13 +18,13 @@ export const GUIDE_MORE: Record<string, Section[]> = {
             It helps to separate the match cut from effects it is often confused with. A <strong>typewriter reveal</strong> adds
             letters one at a time; the viewer waits for the sentence. A <strong>word-by-word caption</strong> swaps each word in
             sequence, so the viewer reads the whole line at speaking pace. A <strong>kinetic title</strong> moves the words
-            themselves – sliding, bouncing, scaling. The text match cut is the reverse of all three: the important word never moves
-            at all, and the motion lives entirely in the context around it.
+            themselves – sliding, bouncing, scaling. The text match cut is the reverse of all three: the important word never
+            moves at all, and the motion lives entirely in the context around it.
           </p>
           <p>
             That difference matters when you plan a video. Reveals and captions carry information; the match cut carries emphasis.
-            Use a caption when the viewer needs the full sentence, and save the match cut for the one word that the sentence exists
-            to deliver.
+            Use a caption when the viewer needs the full sentence, and save the match cut for the one word that the sentence
+            exists to deliver.
           </p>
         </>
       ),
@@ -56,10 +56,11 @@ export const GUIDE_MORE: Record<string, Section[]> = {
       h: 'Accessibility',
       body: (
         <p>
-          Rapid cuts and bright flashes can be uncomfortable for some viewers and, at high intensity, can trigger seizures in people
-          with photosensitive epilepsy. Keep flash transitions for short clips, avoid large swings between very dark and very bright
-          frames, and always repeat the key message in your post caption so it is available to screen readers and viewers who watch
-          with motion reduced. TextSnapy’s template previews stay still when your device asks for reduced motion.
+          Rapid cuts and bright flashes can be uncomfortable for some viewers and, at high intensity, can trigger seizures in
+          people with photosensitive epilepsy. Keep flash transitions for short clips, avoid large swings between very dark and
+          very bright frames, and always repeat the key message in your post caption so it is available to screen readers and
+          viewers who watch with motion reduced. TextSnapy’s template previews stay still when your device asks for reduced
+          motion.
         </p>
       ),
     },
@@ -83,20 +84,20 @@ export const GUIDE_MORE: Record<string, Section[]> = {
         <>
           <p>
             <strong>I got a WebM instead of an MP4.</strong> Your browser can’t encode H.264. Current Chrome, Edge and Safari can;
-            some Firefox builds and older browsers can’t. YouTube accepts WebM, but Instagram and TikTok prefer MP4, so re-export from
-            one of those browsers.
+            some Firefox builds and older browsers can’t. YouTube accepts WebM, but Instagram and TikTok prefer MP4, so re-export
+            from one of those browsers.
           </p>
           <p>
-            <strong>The export is slow or stutters.</strong> Close other heavy tabs, drop to 720p or 30 fps, and keep the tab in the
-            foreground. On older browsers that fall back to real-time recording, the export takes as long as the clip itself.
+            <strong>The export is slow or stutters.</strong> Close other heavy tabs, drop to 720p or 30 fps, and keep the tab in
+            the foreground. On older browsers that fall back to real-time recording, the export takes as long as the clip itself.
           </p>
           <p>
             <strong>A font looks different from the preview.</strong> Fonts load on first use. If you exported the instant you
             switched fonts, wait a second for the preview to update and export again.
           </p>
           <p>
-            <strong>The word is cut off in vertical video.</strong> Reduce <em>Size</em> in the Type tab, use a condensed font such
-            as Anton or Bebas Neue, or choose a shorter word.
+            <strong>The word is cut off in vertical video.</strong> Reduce <em>Size</em> in the Type tab, use a condensed font
+            such as Anton or Bebas Neue, or choose a shorter word.
           </p>
         </>
       ),
@@ -106,8 +107,8 @@ export const GUIDE_MORE: Record<string, Section[]> = {
       body: (
         <p>
           Once you have settings you like, press <em>Copy shareable link</em> and keep the link in your notes. Opening it restores
-          the style, colours, pacing and sound, so each new episode only needs a new line of text. Series that reuse one look become
-          recognisable within a few posts, and that recognition is worth more than any single clever edit.
+          the style, colours, pacing and sound, so each new episode only needs a new line of text. Series that reuse one look
+          become recognisable within a few posts, and that recognition is worth more than any single clever edit.
         </p>
       ),
     },
@@ -131,13 +132,13 @@ export const GUIDE_MORE: Record<string, Section[]> = {
         <>
           <p>
             A shareable link holds only what differs from the chosen style’s defaults – your text, focal word, colours, pacing and
-            the random seed – encoded into the URL. Because every random choice comes from that seed, the person who opens the link
-            sees exactly the frames you saw. Nothing is stored on a server: the link is the design.
+            the random seed – encoded into the URL. Because every random choice comes from that seed, the person who opens the
+            link sees exactly the frames you saw. Nothing is stored on a server: the link is the design.
           </p>
           <p>
             When a link is opened, its contents are checked before use. Unknown settings are ignored, numbers are clamped to their
-            allowed ranges, colours must be valid hex values and text is length-limited, so a malformed or tampered link can’t break
-            the editor.
+            allowed ranges, colours must be valid hex values and text is length-limited, so a malformed or tampered link can’t
+            break the editor.
           </p>
         </>
       ),
@@ -146,10 +147,16 @@ export const GUIDE_MORE: Record<string, Section[]> = {
       h: 'Limits worth knowing',
       body: (
         <ul>
-          <li>Clips run from 2 to 15 seconds at 2 to 15 cuts per second – the range where the effect still reads as a match cut.</li>
-          <li>Output is 720p or 1080p at 30 or 60 fps. Higher resolutions add encoding time without visible benefit on phones.</li>
+          <li>
+            Clips run from 2 to 15 seconds at 2 to 15 cuts per second – the range where the effect still reads as a match cut.
+          </li>
+          <li>
+            Output is 720p or 1080p at 30 or 60 fps. Higher resolutions add encoding time without visible benefit on phones.
+          </li>
           <li>Long texts are trimmed to keep each frame legible; a paragraph or two is plenty to fill every cut.</li>
-          <li>Rendering speed depends on your device’s video encoder, which is why the same clip exports faster on some machines.</li>
+          <li>
+            Rendering speed depends on your device’s video encoder, which is why the same clip exports faster on some machines.
+          </li>
         </ul>
       ),
     },
@@ -167,8 +174,8 @@ export const GUIDE_MORE: Record<string, Section[]> = {
           </p>
           <p>
             <strong>LinkedIn</strong> and presentations favour restraint – Minimal at 1:1 or 16:9, a slow pace and no sound,
-            locking a single metric or the name of a project. A match cut in a slide deck makes a section title feel like an
-            event without needing animation software.
+            locking a single metric or the name of a project. A match cut in a slide deck makes a section title feel like an event
+            without needing animation software.
           </p>
         </>
       ),
@@ -177,7 +184,9 @@ export const GUIDE_MORE: Record<string, Section[]> = {
       h: 'Five formulas for the line itself',
       body: (
         <>
-          <p>The focal word does the work, but the sentence around it decides what that word means. These patterns are reliable:</p>
+          <p>
+            The focal word does the work, but the sentence around it decides what that word means. These patterns are reliable:
+          </p>
           <ol>
             <li>
               <strong>The hidden fact:</strong> “Almost nobody knows the real reason the bridge collapsed.” Lock <em>reason</em>.
@@ -202,10 +211,10 @@ export const GUIDE_MORE: Record<string, Section[]> = {
       h: 'Fitting the cut into the rest of your video',
       body: (
         <p>
-          A match cut works best when what follows pays it off. If you lock “witness”, the first shot after it should introduce the
-          witness. If you lock a price, show what it buys. Plan the clip backwards from your first real shot, choose the word that
-          shot answers, and keep the match cut to two to five seconds so the story starts while curiosity is still high. Ending the
-          clip on the word alone – the <em>Finish on the word</em> option – gives you a clean cut point.
+          A match cut works best when what follows pays it off. If you lock “witness”, the first shot after it should introduce
+          the witness. If you lock a price, show what it buys. Plan the clip backwards from your first real shot, choose the word
+          that shot answers, and keep the match cut to two to five seconds so the story starts while curiosity is still high.
+          Ending the clip on the word alone – the <em>Finish on the word</em> option – gives you a clean cut point.
         </p>
       ),
     },
@@ -215,9 +224,9 @@ export const GUIDE_MORE: Record<string, Section[]> = {
         <p>
           Each platform’s analytics shows how many viewers stay past the first few seconds. Post two versions of the same video
           over different weeks – one opening on a plain title, one on a match cut – and compare how many viewers are still
-          watching at the three-second mark. Change one thing at a time (the word, the pace or the style), so you know which change
-          made the difference. Small samples are noisy, so judge a change over several posts rather than one, and keep the topic
-          comparable between the versions you test.
+          watching at the three-second mark. Change one thing at a time (the word, the pace or the style), so you know which
+          change made the difference. Small samples are noisy, so judge a change over several posts rather than one, and keep the
+          topic comparable between the versions you test.
         </p>
       ),
     },
@@ -238,10 +247,10 @@ export const GUIDE_MORE: Record<string, Section[]> = {
       body: (
         <p>
           Every app overlays its interface on your video: the caption and username along the bottom, like and share buttons down
-          the right side, and sometimes a search bar along the top. The overlays move a little between app versions and devices, so
-          rather than chasing exact pixel values, keep the focal word inside the central area – roughly the middle 60% of the width
-          and away from the top and bottom fifths. TextSnapy centres the word by default, and the position sliders let you nudge it
-          up if your caption tends to run long.
+          the right side, and sometimes a search bar along the top. The overlays move a little between app versions and devices,
+          so rather than chasing exact pixel values, keep the focal word inside the central area – roughly the middle 60% of the
+          width and away from the top and bottom fifths. TextSnapy centres the word by default, and the position sliders let you
+          nudge it up if your caption tends to run long.
         </p>
       ),
     },
@@ -286,9 +295,9 @@ export const TOOL_MORE: Record<string, Section[]> = {
         <p>
           In a timeline editor, a ten-second match cut at ten cuts per second means a hundred text layers, each positioned so one
           word overlaps the same spot. Change the font and every layer has to be realigned. Here the alignment is calculated, not
-          placed: the word is measured, anchored and re-drawn identically on every frame, while the surrounding copy reflows to fit.
-          That means you can try a new font, aspect ratio or pace in a second instead of an afternoon, which is the real advantage –
-          you can explore until it looks right instead of settling for the first version that lines up.
+          placed: the word is measured, anchored and re-drawn identically on every frame, while the surrounding copy reflows to
+          fit. That means you can try a new font, aspect ratio or pace in a second instead of an afternoon, which is the real
+          advantage – you can explore until it looks right instead of settling for the first version that lines up.
         </p>
       ),
     },
@@ -301,8 +310,8 @@ export const TOOL_MORE: Record<string, Section[]> = {
             with your words before it reaches for filler copy.
           </li>
           <li>
-            <strong>The word doesn’t stand out.</strong> Switch the highlight to <em>box</em> or <em>invert</em>, or raise
-            <em> Dim</em> so the background recedes.
+            <strong>The word doesn’t stand out.</strong> Switch the highlight to <em>Outline box</em> or <em>Solid block</em>, or
+            lower <em>Background text opacity</em> so the background recedes.
           </li>
           <li>
             <strong>It feels chaotic.</strong> Lower cuts per second and turn off the font mix, so every page shares one typeface.
@@ -330,9 +339,9 @@ export const TOOL_MORE: Record<string, Section[]> = {
       h: 'Choosing colours that move well',
       body: (
         <p>
-          Motion exaggerates contrast. A focal colour that looks subtle on a still frame can disappear when the background
-          changes eight times a second, so give the focal word the strongest contrast in the palette and keep the background
-          colours close to one another. If background colour cycling is on, pick tones of similar brightness to avoid a flicker.
+          Motion exaggerates contrast. A focal colour that looks subtle on a still frame can disappear when the background changes
+          eight times a second, so give the focal word the strongest contrast in the palette and keep the background colours close
+          to one another. If background colour cycling is on, pick tones of similar brightness to avoid a flicker.
         </p>
       ),
     },
@@ -340,10 +349,10 @@ export const TOOL_MORE: Record<string, Section[]> = {
       h: 'Planning a kinetic sequence',
       body: (
         <p>
-          Before opening the editor, decide what the motion is for. A slow push-in builds tension and suits a reveal. A steady beat
-          of hard cuts suits a list or a countdown. A shake on every cut suits gaming and sport, where energy matters more than
-          readability. Write that intention down in a word – “tension”, “rhythm”, “energy” – and pick the transition, pace and
-          zoom that serve it. Kinetic type looks deliberate when every movement has a reason, and random when it doesn’t.
+          Before opening the editor, decide what the motion is for. A slow push-in builds tension and suits a reveal. A steady
+          beat of hard cuts suits a list or a countdown. A shake on every cut suits gaming and sport, where energy matters more
+          than readability. Write that intention down in a word – “tension”, “rhythm”, “energy” – and pick the transition, pace
+          and zoom that serve it. Kinetic type looks deliberate when every movement has a reason, and random when it doesn’t.
         </p>
       ),
     },
@@ -366,7 +375,7 @@ export const TOOL_MORE: Record<string, Section[]> = {
         <ul>
           <li>
             <strong>Too many cuts per second.</strong> Columns of small type need a moment to register as a page. Above eight cuts
-            per second they blur into stripes and the print illusion is lost.
+            per second they blur into stripes and stop reading as a page.
           </li>
           <li>
             <strong>A focal word that is too long.</strong> Headline words are short. If yours runs past ten letters, consider a
@@ -374,7 +383,7 @@ export const TOOL_MORE: Record<string, Section[]> = {
           </li>
           <li>
             <strong>Modern colours.</strong> Bright accents undercut the print feel. Off-white paper, near-black ink and one muted
-            accent colour look far more convincing.
+            accent colour sit closer to real print.
           </li>
           <li>
             <strong>Borrowed mastheads.</strong> Never recreate the name or masthead of a real newspaper; the generic layout is
@@ -398,10 +407,10 @@ export const TOOL_MORE: Record<string, Section[]> = {
       h: 'Writing copy that suits the columns',
       body: (
         <p>
-          Newspaper layouts look most convincing when the background reads like reporting: short declarative sentences, a date, a
-          place, a number. Paste a paragraph written in that register – even a summary of your own video works well – and the
-          columns will fill with copy that belongs. Keep the focal word to a noun or a name, the way a headline would, and set the
-          case to upper case if you want a front-page feel.
+          Newspaper layouts work best when the background reads like reporting: short declarative sentences, a date, a place, a
+          number. Paste a paragraph written in that register – even a summary of your own video works well – and the columns will
+          fill with copy that belongs. Keep the focal word to a noun or a name, the way a headline would, and set the case to
+          upper case if you want a front-page feel.
         </p>
       ),
     },
@@ -409,11 +418,11 @@ export const TOOL_MORE: Record<string, Section[]> = {
       h: 'A settings recipe',
       body: (
         <ul>
-          <li>Layout: newspaper. Background: paper, with grain if you want an aged print.</li>
+          <li>Layout: newspaper. Background: Paper for warm stock, or Film grain for a flatter print.</li>
           <li>Font: Playfair Display or Cormorant for the focal word, with the font mix on for varied column type.</li>
           <li>Pace: 5–7 cuts per second, 4–5 seconds long, a slight zoom.</li>
-          <li>Highlight: ink or underline – a marker highlight looks too modern for print.</li>
-          <li>Sound: type or tick, kept low.</li>
+          <li>Highlight: Coloured text or Underline – a marker highlight looks too modern for print.</li>
+          <li>Sound: Typewriter or Tick.</li>
         </ul>
       ),
     },
@@ -421,9 +430,9 @@ export const TOOL_MORE: Record<string, Section[]> = {
       h: 'Where it fits best',
       body: (
         <p>
-          The look suits commentary on current events, newsletter promotions, “this week in” recaps, history channels and myth-busting
-          videos, where the idea of something being “in the papers” adds weight. It is less suited to playful or personal content,
-          where the formality can feel cold – try Aesthetic or Social captions there instead.
+          The look suits commentary on current events, newsletter promotions, “this week in” recaps, history channels and
+          myth-busting videos, where the idea of something being “in the papers” adds weight. It is less suited to playful or
+          personal content, where the formality can feel cold – try Aesthetic or Social captions there instead.
         </p>
       ),
     },
@@ -434,9 +443,9 @@ export const TOOL_MORE: Record<string, Section[]> = {
       body: (
         <p>
           Documentary openers are often quieter than you expect. The typewriter sound on each cut adds texture without demanding
-          attention, and turning it down – or off – lets a low music drone or room tone carry the mood instead. Try ending the
-          sequence with a beat of silence on the held word before your narration begins; the pause gives the word time to land and
-          makes the first spoken line feel like an answer.
+          attention, and turning it off lets a low music drone or room tone carry the mood instead. Try ending the sequence with a
+          beat of silence on the held word before your narration begins; the pause gives the word time to land and makes the first
+          spoken line feel like an answer.
         </p>
       ),
     },
@@ -444,9 +453,9 @@ export const TOOL_MORE: Record<string, Section[]> = {
       h: 'Length and placement',
       body: (
         <p>
-          Three to five seconds is enough for a cold open; anything longer starts to feel like a title sequence rather than a hook.
-          In a long-form video, place the effect before your channel intro, not after it, so the first thing a new viewer sees is
-          the subject rather than your logo. Reuse it sparingly afterwards – once per chapter is plenty.
+          Three to five seconds is enough for a cold open; anything longer starts to feel like a title sequence rather than a
+          hook. In a long-form video, place the effect before your channel intro, not after it, so the first thing a new viewer
+          sees is the subject rather than your logo. Reuse it sparingly afterwards – once per chapter is plenty.
         </p>
       ),
     },
@@ -455,9 +464,9 @@ export const TOOL_MORE: Record<string, Section[]> = {
       body: (
         <p>
           The typeface carries much of the period feel. Special Elite imitates a worn typewriter ribbon and suits letters, case
-          files and mid-century records. IBM Plex Mono is cleaner and reads as a modern report or terminal printout. Cormorant
-          and Playfair Display suggest printed books and older newspapers. Mixing two of them – a typewriter face for the
-          background with a serif for the focal word – makes the locked word feel like an annotation on the page.
+          files and mid-century records. IBM Plex Mono is cleaner and reads as a modern report or terminal printout. Cormorant and
+          Playfair Display suggest printed books and older newspapers. Choose Cormorant for the font and keep <em>Mix fonts</em>{' '}
+          on: the locked word stays in the serif while typewriter faces appear in the lines around it.
         </p>
       ),
     },
@@ -467,8 +476,8 @@ export const TOOL_MORE: Record<string, Section[]> = {
         <p>
           Documentary editors have long used close-ups of letters, ledgers and archive pages to make a story feel sourced. The
           viewer does not read the whole page; they catch fragments – a date, a signature, a place name – and infer that the
-          record exists. The documentary style recreates that feeling: typewritten text on aged paper, slow cuts long enough to catch
-          a phrase, and one word that stays put as if the camera keeps returning to it in every file.
+          record exists. The documentary style recreates that feeling: typewritten text on aged paper, slow cuts long enough to
+          catch a phrase, and one word that stays put as if the camera keeps returning to it in every file.
         </p>
       ),
     },
@@ -499,8 +508,8 @@ export const TOOL_MORE: Record<string, Section[]> = {
       body: (
         <p>
           For a colder, investigative tone, switch to the Mystery style, increase the blur and drop the pace to four cuts per
-          second. For a warmer, biographical tone, keep the paper background but use Cormorant with an ink highlight. For a
-          16:9 long-form video, set the aspect before writing the copy so the lines are long enough to fill the width.
+          second. For a warmer, biographical tone, keep the paper background but use Cormorant with the Coloured text highlight.
+          For a 16:9 long-form video, set the aspect before writing the copy so the lines are long enough to fill the width.
         </p>
       ),
     },
@@ -522,10 +531,10 @@ export const TOOL_MORE: Record<string, Section[]> = {
       h: 'Recommended starting points',
       body: (
         <p>
-          For lifestyle and personal content, Aesthetic and Social captions feel native to the feed. For business and
-          education, Minimal and Finance keep the message calm and credible. For entertainment and commentary, Meme and Breaking
-          news add energy. Whichever you choose, export at 9:16 and 1080p, keep the clip under six seconds, and choose a cut rate
-          you can still follow when the video is muted.
+          For lifestyle and personal content, Aesthetic and Social captions feel native to the feed. For business and education,
+          Minimal and Finance keep the message calm and credible. For entertainment and commentary, Meme and Breaking news add
+          energy. Whichever you choose, export at 9:16 and 1080p, keep the clip under six seconds, and choose a cut rate you can
+          still follow when the video is muted.
         </p>
       ),
     },
@@ -578,7 +587,7 @@ export const TOOL_MORE: Record<string, Section[]> = {
           Shorts viewers often arrive mid-scroll with the sound on, so the cut sound does more work here than on other platforms.
           A tick or click on each cut makes the rhythm audible and tells the viewer something is happening before they have read a
           word. Keep the pace between six and nine cuts per second for most topics: fast enough to feel lively, slow enough that a
-          viewer catches one or two background phrases and senses that the pages are real. Reserve ten or more cuts per second for
+          viewer catches one or two background phrases and gets a sense of the topic. Reserve ten or more cuts per second for
           gaming, sport and countdowns, where urgency is the point.
         </p>
       ),
@@ -599,8 +608,8 @@ export const TOOL_MORE: Record<string, Section[]> = {
       h: 'Why match cuts suit Shorts',
       body: (
         <p>
-          Shorts are watched in a vertical feed alongside everything else on YouTube, and viewers arrive with less context than
-          on a channel page. A match cut gives them the topic in a single word before the first line of narration. It also loops
+          Shorts are watched in a vertical feed alongside everything else on YouTube, and viewers arrive with less context than on
+          a channel page. A match cut gives them the topic in a single word before the first line of narration. It also loops
           cleanly: if the clip ends on the held word and the video starts on the same word, the loop point is almost invisible,
           which encourages a second watch.
         </p>
@@ -623,8 +632,8 @@ export const TOOL_MORE: Record<string, Section[]> = {
       body: (
         <p>
           YouTube can’t read text inside your video reliably, so put the focal word in the Short’s title and first line of the
-          description as well. It helps search, it helps viewers using screen readers, and it reinforces the message for anyone who
-          scrolls past before the clip ends.
+          description as well. It helps search, it helps viewers using screen readers, and it reinforces the message for anyone
+          who scrolls past before the clip ends.
         </p>
       ),
     },
@@ -657,8 +666,8 @@ export const TOOL_MORE: Record<string, Section[]> = {
         <p>
           Smoothness comes from consistency. Keep the focal word’s font and size fixed, choose one transition rather than
           switching between several, and let the zoom move slowly – a gentle push-in feels cinematic, while a fast zoom draws
-          attention away from the word. If you export at 60 fps, the zoom and punch transitions look noticeably smoother on
-          phones with high-refresh screens; at 30 fps the file is smaller and the hard cuts look identical.
+          attention away from the word. If you export at 60 fps, the zoom and punch transitions look noticeably smoother on phones
+          with high-refresh screens; at 30 fps the file is smaller and the hard cuts look identical.
         </p>
       ),
     },
@@ -676,10 +685,11 @@ export const TOOL_MORE: Record<string, Section[]> = {
             <strong>Punch:</strong> a quick scale bump on each cut. Adds impact without moving the word off its anchor.
           </li>
           <li>
-            <strong>Shake:</strong> a small jolt of the background. Suits gaming, sport and memes.
+            <strong>Shake:</strong> a small jolt of the whole frame. Suits gaming, sport and memes.
           </li>
           <li>
-            <strong>Dip:</strong> a short fade through dark. Slower and more cinematic; good for luxury and drama.
+            <strong>Dip:</strong> the page fades towards the background colour while the word stays solid. Calmer; good for luxury
+            and drama.
           </li>
         </ul>
       ),
@@ -730,7 +740,9 @@ export const EXAMPLES_MORE: Section[] = [
     h: 'Adapting an example to your own content',
     body: (
       <ol>
-        <li>Press <em>Remix this example</em> to open it in the editor with every setting intact.</li>
+        <li>
+          Press <em>Remix this example</em> to open it in the editor with every setting intact.
+        </li>
         <li>Replace the sentence with your own line, keeping roughly the same length so the layout still breathes.</li>
         <li>Lock your own focal word – tap it in the sentence, or shift-click for a short phrase.</li>
         <li>Change one thing at a time: colours first, then font, then pace. Preview after each change.</li>
@@ -749,8 +761,8 @@ export const EXAMPLES_MORE: Section[] = [
           templates in the editor without losing your text.
         </p>
         <p>
-          If none of these feel right, the <Link href="/templates">templates page</Link> shows all fifteen styles in motion, and the{' '}
-          <Link href="/guides/text-match-cut-ideas">ideas guide</Link> lists twelve more situations where the effect earns its
+          If none of these feel right, the <Link href="/templates">templates page</Link> shows all fifteen styles in motion, and
+          the <Link href="/guides/text-match-cut-ideas">ideas guide</Link> lists twelve more situations where the effect earns its
           place, each with a recommended starting style.
         </p>
       </>

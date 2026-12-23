@@ -17,7 +17,7 @@ export const EXAMPLES: Example[] = [
     id: 'history-hook',
     title: 'History channel hook',
     useCase: 'Documentary & explainers',
-    note: 'A slow 5 cuts per second on typewritten paper gives viewers time to read fragments, which makes the pages feel like real evidence.',
+    note: 'A slow 5 cuts per second on typewritten paper gives viewers time to read fragments, which suits the unhurried mood of an archive.',
     template: 'documentary',
     text: 'Historians agree that the treaty changed the map of Europe, but almost nobody remembers the man who wrote it.',
     focus: 'treaty',
