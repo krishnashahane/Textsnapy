@@ -202,6 +202,26 @@ export const GUIDE_EVIDENCE: Record<string, { h: string; body: ReactNode }> = {
       </>
     ),
   },
+  'cuts-per-second-frame-rate': {
+    h: 'See the difference in speed',
+    body: (
+      <ToolDemo
+        embedded
+        demo={{
+          title: '',
+          intro: 'The same Newspaper page at three of the even rates. Only the cut rate changes.',
+          text: 'The library kept every map, but only one of them showed the river.',
+          focus: 'river',
+          items: [5, 10, 15].map((cps) => ({
+            name: `${cps} cuts per second`,
+            caption: `Each page lasts ${30 / cps} frames at 30 fps.`,
+            template: 'newspaper',
+            overrides: { cps },
+          })),
+        }}
+      />
+    ),
+  },
 }
 
 export const TOOL_EVIDENCE: Record<string, { h: string; body: ReactNode }> = {

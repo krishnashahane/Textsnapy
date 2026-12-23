@@ -254,7 +254,7 @@ export const TOOLS: Tool[] = [
       },
       {
         q: 'What frame rate should I export?',
-        a: '30 fps is the safe default for every platform. Choose 60 fps for very fast cut rates (10+) so each cut gets more frames and feels smoother.',
+        a: '30 fps is the safe default for every platform. Choose 60 fps for cut rates of 11 or more, where 30 fps leaves only two or three frames per cut.',
       },
     ],
   },

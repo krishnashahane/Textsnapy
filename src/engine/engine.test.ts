@@ -6,6 +6,7 @@ import { fileName } from './export'
 import { EXAMPLES } from '@/content/examples'
 import { TEMPLATE_MAP } from './templates'
 import { cutCount, cutTimes } from './render'
+import { framesPerCut } from './timing'
 
 describe('text', () => {
   it('suggests a meaningful focal word', () => {
@@ -67,6 +68,14 @@ describe('content', () => {
 })
 
 describe('timing', () => {
+  it('the even cut rates named in the frame rate guide are right', () => {
+    const even = (fps: number) => Array.from({ length: 14 }, (_, i) => i + 2).filter((c) => framesPerCut(c, fps).length === 1)
+    expect(even(30)).toEqual([2, 3, 5, 6, 10, 15])
+    expect(even(60)).toEqual([2, 3, 4, 5, 6, 10, 12, 15])
+    expect(even(24)).toEqual([2, 3, 4, 6, 8, 12])
+    expect(framesPerCut(7, 30)).toEqual([4, 5])
+    expect(framesPerCut(13, 30)).toEqual([2, 3])
+  })
   it('cut count follows cps and hold', () => {
     const s = { ...templateSettings('minimal'), cps: 10, duration: 4, endHold: false }
     expect(cutCount(s)).toBe(40)

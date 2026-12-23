@@ -43,7 +43,8 @@ export default function GuidesPage() {
             know the basics, the <Link href="/guides/text-match-cut-ideas">ideas guide</Link> and the{' '}
             <Link href="/guides/reels-shorts-tiktok-workflow">posting workflow</Link> are the most practical next reads. The{' '}
             <Link href="/guides/how-text-match-cuts-work">technical explainer</Link> is for anyone curious about how a browser renders
-            and encodes video without uploading anything.
+            and encodes video without uploading anything, and the{' '}
+            <Link href="/guides/cuts-per-second-frame-rate">frame rate guide</Link> shows which cut speeds stay perfectly even.
           </p>
           <p>
             Every guide is written from hands-on use of the editor and is updated when the tool changes. If something is unclear or

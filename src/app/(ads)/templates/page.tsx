@@ -1,6 +1,8 @@
 import AdSenseLoader from '@/components/AdSenseLoader'
 import Breadcrumbs from '@/components/Breadcrumbs'
 import TemplateGrid from '@/components/TemplateGrid'
+import { FONTS } from '@/engine/fonts'
+import { TEMPLATES, templateSettings } from '@/engine/templates'
 import { pageMeta } from '@/lib/meta'
 
 export const metadata = pageMeta({
@@ -60,12 +62,48 @@ export default function TemplatesPage() {
               <strong>Sound:</strong> a tick, click, thump or typewriter sound on every cut, generated in your browser, or none.
             </li>
           </ul>
+          <h2>Every style’s starting settings</h2>
+          <p>
+            These are the exact values each style loads with, taken from the editor. Use them to compare pace at a glance, or to
+            rebuild a look in another video editor.
+          </p>
+          <div className="table-wrap">
+            <table>
+              <caption>Default settings by style</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Style</th>
+                  <th scope="col">Main font</th>
+                  <th scope="col">Cuts per second</th>
+                  <th scope="col">Length</th>
+                  <th scope="col">Zoom</th>
+                  <th scope="col">Transition</th>
+                </tr>
+              </thead>
+              <tbody>
+                {TEMPLATES.map((t) => {
+                  const s = templateSettings(t.id)
+                  return (
+                    <tr key={t.id}>
+                      <td>{t.name}</td>
+                      <td>{FONTS[s.font].label}</td>
+                      <td>{s.cps}</td>
+                      <td>{s.duration} s</td>
+                      <td>{Math.round(s.zoom * 100)}%</td>
+                      <td>{s.transition === 'cut' ? 'Hard cut' : s.transition[0]?.toUpperCase() + s.transition.slice(1)}</td>
+                    </tr>
+                  )
+                })}
+              </tbody>
+            </table>
+          </div>
           <h2>Styles grouped by mood</h2>
           <p>
             <strong>Serious and researched:</strong> Documentary, Newspaper and Mystery use paper, type and slow pacing to suggest
             evidence. <strong>Urgent and current:</strong> Breaking news, Finance and Sports use bold type, strong colour and quicker
-            cuts. <strong>Polished and premium:</strong> Luxury, Cinematic and Dramatic slow everything down and lean on serif type and
-            dark backgrounds. <strong>Playful and social:</strong> Meme, Gaming, Social captions and Aesthetic borrow from the visual
+            cuts. <strong>Polished and premium:</strong> Luxury and Cinematic slow everything down and lean on serif type and
+            dark backgrounds. <strong>Loud and intense:</strong> Dramatic and Motivation use heavy capitals, with a shake or a punch on
+            every cut. <strong>Playful and social:</strong> Meme, Gaming, Social captions and Aesthetic borrow from the visual
             language of the feed. <strong>Neutral:</strong> Minimal stays out of the way and suits almost any subject.
           </p>
           <h2>Original by design</h2>
