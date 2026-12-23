@@ -129,7 +129,7 @@ export const TOOLS: Tool[] = [
     slug: 'kinetic-typography-generator',
     short: 'Kinetic typography generator',
     title: 'Kinetic Typography Generator',
-    metaTitle: 'Kinetic Typography Generator – Animated Text Videos Online',
+    metaTitle: 'Kinetic Typography Generator – Free Online',
     description:
       'Create kinetic typography videos online. Rhythmic cuts, punch-ins and zoom that sync to music, rendered in your browser and exported as HD MP4.',
     template: 'motivation',
@@ -345,7 +345,7 @@ export const TOOLS: Tool[] = [
     slug: 'documentary-text-effect',
     short: 'Documentary text effect',
     title: 'Documentary Text Effect',
-    metaTitle: 'Documentary Text Effect – Archive-Style Match Cut Videos',
+    metaTitle: 'Documentary Text Effect – Archive-Style Videos',
     description:
       'Create a documentary-style text effect: typewritten archive pages on warm paper with a slow push-in on one key word. Free, private, exports HD MP4.',
     template: 'documentary',
@@ -416,7 +416,7 @@ export const TOOLS: Tool[] = [
     slug: 'text-effect-for-reels',
     short: 'Text effect for Reels',
     title: 'Text Effect for Instagram Reels',
-    metaTitle: 'Text Effect for Instagram Reels – Vertical 1080×1920 Exports',
+    metaTitle: 'Text Effect for Instagram Reels – Free, HD',
     description:
       'Make a scroll-stopping text effect for Instagram Reels. Vertical 1080×1920 MP4, safe-zone friendly positioning and styles built for the first second.',
     template: 'social-captions',
@@ -496,7 +496,7 @@ export const TOOLS: Tool[] = [
     slug: 'text-effect-for-shorts',
     short: 'Text effect for Shorts',
     title: 'Text Effect for YouTube Shorts',
-    metaTitle: 'Text Effect for YouTube Shorts – Free Vertical Text Animation',
+    metaTitle: 'Text Effect for YouTube Shorts – Free, HD',
     description:
       'Create a text effect for YouTube Shorts: a vertical match-cut animation that loops cleanly, exports as 1080×1920 MP4 and works as an intro or a full Short.',
     template: 'finance',

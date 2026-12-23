@@ -6,7 +6,7 @@ import { pageMeta } from '@/lib/meta'
 export const metadata = pageMeta({
   title: 'Text Effect Templates – 15 Match Cut Styles',
   description:
-    'Fifteen original text match-cut styles: documentary, breaking news, finance, sports, luxury, cinematic, motivation, mystery, meme, gaming, captions, newspaper, aesthetic, dramatic and minimal.',
+    'Fifteen free text effect templates: documentary, newspaper, finance, cinematic and more. Preview each style, then customise it and export an HD video.',
   path: '/templates',
 })
 

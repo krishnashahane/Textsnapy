@@ -12,7 +12,7 @@ import { pageMeta } from '@/lib/meta'
 export const metadata = pageMeta({
   title: 'Text Match Cut Examples – Before & After',
   description:
-    'Before-and-after examples of the text match cut effect for documentaries, product launches, finance tips, sports, newsletters, true crime, study reels and gaming. Remix any of them.',
+    'Text match cut examples with before-and-after demos. See how a plain line becomes a cinematic text video, then remix any example in your browser.',
   path: '/examples',
 })
 
