@@ -108,7 +108,7 @@ export default function Home() {
           <div className="section__head">
             <h2 id="styles-h">Fifteen styles to start from</h2>
             <p>
-              Hover to preview. Every style is a starting point – change the font, colours, rhythm and sound to make it yours.
+              Choose one to open it in the editor, then change the font, colours, rhythm and sound to make it yours.
             </p>
           </div>
           <TemplateGrid limit={8} />
@@ -224,7 +224,7 @@ export default function Home() {
 
       <section className="section section--rule" aria-labelledby="faq-h">
         <div className="container narrow">
-          <h2 id="faq-h">Before you start</h2>
+          <h2 id="faq-h" className="h2-gap">Before you start</h2>
           <p>
             Clips run from 2 to 15 seconds, and you can switch off the small credit in the corner before you export. The{' '}
             <Link href="/faq">FAQ</Link> covers file formats, phones, commercial use and music. If something isn’t working, use the{' '}
