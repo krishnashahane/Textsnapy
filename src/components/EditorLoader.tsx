@@ -6,7 +6,7 @@ import dynamic from 'next/dynamic'
 const Editor = dynamic(() => import('@/editor/Editor'), {
   ssr: false,
   loading: () => (
-    <div className="editor editor--loading" aria-busy="true" aria-label="Loading editor">
+    <div className="editor editor--loading" role="status" aria-busy="true" aria-label="Loading editor">
       <div className="editor__preview">
         <div className="skeleton skeleton--stage" />
       </div>

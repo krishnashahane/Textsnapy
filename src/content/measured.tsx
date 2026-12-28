@@ -33,7 +33,7 @@ export const MEASURED_GUIDES: Guide[] = [
           This table uses the same timing rule as the TextSnapy exporter, for every value on the <em>Cuts per second</em> slider.
           “Even” means every page is held for the same number of frames.
         </p>
-        <div className="table-wrap">
+        <div className="table-wrap" tabIndex={0} role="region" aria-label="Frames each page is held for">
           <table>
             <caption>Frames each page is held for</caption>
             <thead>

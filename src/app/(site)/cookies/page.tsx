@@ -16,7 +16,7 @@ export default function CookiesPage() {
         advertising.
       </p>
       <h2>What we use</h2>
-      <div className="table-wrap">
+      <div className="table-wrap" tabIndex={0} role="region" aria-label="Cookies and storage">
         <table>
           <thead>
             <tr>

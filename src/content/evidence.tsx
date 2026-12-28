@@ -16,7 +16,7 @@ const Setup = () => (
 )
 
 const Table = ({ caption, head, rows }: { caption: string; head: string[]; rows: string[][] }) => (
-  <div className="table-wrap">
+  <div className="table-wrap" tabIndex={0} role="region" aria-label={caption}>
     <table>
       <caption>{caption}</caption>
       <thead>

@@ -67,7 +67,7 @@ export default function TemplatesPage() {
             These are the exact values each style loads with, taken from the editor. Use them to compare pace at a glance, or to
             rebuild a look in another video editor.
           </p>
-          <div className="table-wrap">
+          <div className="table-wrap" tabIndex={0} role="region" aria-label="Default settings by style">
             <table>
               <caption>Default settings by style</caption>
               <thead>

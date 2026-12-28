@@ -160,7 +160,7 @@ export const TOOLS: Tool[] = [
               Cuts land on the beat when the cut rate is a simple multiple of the song’s tempo. Divide the BPM by 60 to get beats
               per second, then multiply by how many cuts you want per beat:
             </p>
-            <div className="table-wrap">
+            <div className="table-wrap" tabIndex={0} role="region" aria-label="Cuts per second for common tempos">
               <table>
                 <caption>Cuts per second for common tempos</caption>
                 <thead>
