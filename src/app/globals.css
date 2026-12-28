@@ -589,20 +589,9 @@ textarea {
     grid-template-columns: repeat(2, 1fr);
   }
 }
-@media (min-width: 720px) and (max-width: 1039.98px) {
+/* Stretch the last card so an odd number leaves no empty cell. */
+@media (min-width: 720px) {
   .link-grid li:last-child:nth-child(odd) {
-    grid-column: span 2;
-  }
-}
-@media (min-width: 1040px) {
-  .link-grid {
-    grid-template-columns: repeat(3, 1fr);
-  }
-  /* Stretch the last card so an uneven row leaves no empty cell. */
-  .link-grid li:last-child:nth-child(3n + 1) {
-    grid-column: span 3;
-  }
-  .link-grid li:last-child:nth-child(3n + 2) {
     grid-column: span 2;
   }
 }

@@ -89,7 +89,7 @@ export const GUIDES: Guide[] = [
           moves fast, use it as a moment within a video rather than for minutes at a time.
         </p>
         <p>
-          Ready to try it? The <Link href="/text-match-cut-generator">text match cut generator</Link> builds one from a single
+          Ready to try it? The <Link href="/">text match cut generator</Link> builds one from a single
           line of text, or read <Link href="/guides/how-to-make-a-text-match-cut">how to make a text match cut</Link> for a
           step-by-step walkthrough.
         </p>

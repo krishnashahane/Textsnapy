@@ -47,6 +47,10 @@ export const FAQ: { q: string; a: string }[] = [
     a: 'Between 2 and 15 seconds. The effect works best short – most hooks are 3 to 6 seconds.',
   },
   {
+    q: 'Why does the word stay in place even when I zoom?',
+    a: 'The zoom is anchored on the centre of the focal word, so the camera pushes in around it rather than past it. That keeps the match intact.',
+  },
+  {
     q: 'Can I add my own music?',
     a: 'Add music in your video or social app after exporting. That keeps the music properly licensed for the platform you post to.',
   },

@@ -63,6 +63,10 @@ const config: NextConfig = {
         destination: 'https://www.textsnapy.com/:path',
         permanent: true,
       },
+      // Pages merged on 28 December 2026. Keep these so old links and search results still work.
+      { source: '/text-match-cut-generator', destination: '/', permanent: true },
+      { source: '/text-effect-for-shorts', destination: '/text-effect-for-reels', permanent: true },
+      { source: '/text-animation-generator', destination: '/kinetic-typography-generator', permanent: true },
       { source: '/editor', destination: '/create', permanent: true },
       { source: '/generator', destination: '/create', permanent: true },
       { source: '/privacy-policy', destination: '/privacy', permanent: true },

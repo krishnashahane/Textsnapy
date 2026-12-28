@@ -1,14 +1,18 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { NextRequest } from 'next/server'
-import { describe, expect, it } from 'vitest'
-import { DEMOS } from '@/content/demos'
+import { describe, expect, it, vi } from 'vitest'
+import { DEMOS, EXTRA_DEMOS } from '@/content/demos'
 import { GUIDES } from '@/content/guides'
 import { TOOLS } from '@/content/tools'
 import { getTemplate, templateSettings } from '@/engine/templates'
 import { proxy } from '@/proxy'
+import config from '../../next.config'
 import { AD_PATHS, FILES, getPage, PAGES } from './pages'
 import { firstSentence } from './text'
+
+// Tool copy embeds live demos, whose web fonts only load in a real build.
+vi.mock('@/components/ToolDemo', () => ({ default: () => null }))
 
 const APP = 'src/app'
 const walk = (d: string): string[] =>
@@ -41,6 +45,15 @@ describe('pages', () => {
     }
     for (const p of ['/create', '/contact', '/privacy', '/cookies', '/terms', '/disclaimer']) expect(AD_PATHS).not.toContain(p)
   })
+  it('redirects every merged page straight to a live page', async () => {
+    const rules = (await config.redirects!()).filter((r) => !r.has)
+    for (const p of ['/text-match-cut-generator', '/text-effect-for-shorts', '/text-animation-generator'])
+      expect(rules.map((r) => r.source)).toContain(p)
+    for (const r of rules) {
+      expect(getPage(r.source), r.source).toBeUndefined()
+      expect(getPage(r.destination), r.destination).toBeDefined()
+    }
+  })
   it('has real, past dates', () => {
     for (const [path, { updated }] of Object.entries(PAGES)) {
       expect(updated, path).toMatch(/^\d{4}-\d{2}-\d{2}$/)
@@ -62,7 +75,9 @@ describe('proxy', () => {
     expect(a).not.toBe(b)
     // Scripts are enforced by the allowlist, not the nonce: enforcing the strict policy is a separate decision.
     expect(run('/').headers.get('content-security-policy')).toContain("frame-ancestors 'none'")
-    expect(run('/').headers.get('content-security-policy')).toMatch(/script-src-elem 'self' 'unsafe-inline' (?!.*nonce-).*googlesyndication/)
+    expect(run('/').headers.get('content-security-policy')).toMatch(
+      /script-src-elem 'self' 'unsafe-inline' (?!.*nonce-).*googlesyndication/,
+    )
   })
   it('leaves ad-free pages and files alone', () => {
     for (const p of ['/create?s=abc', '/privacy', '/ads.txt']) {
@@ -89,8 +104,8 @@ describe('content', () => {
       expect(readFileSync(f, 'utf8').match(/[a-z]\.\.(?=[\s'"<`])/g), f).toBeNull()
   })
   it('has a truthful demo on every tool page', () => {
-    for (const t of TOOLS) {
-      const demo = DEMOS[t.slug]!
+    expect(Object.keys(DEMOS).sort()).toEqual(TOOLS.map((t) => t.slug).sort())
+    for (const demo of [...Object.values(DEMOS), ...Object.values(EXTRA_DEMOS)]) {
       expect(demo.text).toContain(demo.focus!)
       for (const d of demo.items) {
         expect(getTemplate(d.template).id).toBe(d.template)

@@ -288,52 +288,6 @@ export const GUIDE_MORE: Record<string, Section[]> = {
 }
 
 export const TOOL_MORE: Record<string, Section[]> = {
-  'text-match-cut-generator': [
-    {
-      h: 'Generator vs. building it by hand',
-      body: (
-        <p>
-          In a timeline editor, a ten-second match cut at ten cuts per second means a hundred text layers, each positioned so one
-          word overlaps the same spot. Change the font and every layer has to be realigned. Here the alignment is calculated, not
-          placed: the word is measured, anchored and re-drawn identically on every frame, while the surrounding copy reflows to
-          fit. That means you can try a new font, aspect ratio or pace in a second instead of an afternoon, which is the real
-          advantage – you can explore until it looks right instead of settling for the first version that lines up.
-        </p>
-      ),
-    },
-    {
-      h: 'Common problems and quick fixes',
-      body: (
-        <ul>
-          <li>
-            <strong>The background feels random.</strong> Paste a longer passage of your own writing; the generator fills each cut
-            with your words before it reaches for filler copy.
-          </li>
-          <li>
-            <strong>The word doesn’t stand out.</strong> Switch the highlight to <em>Outline box</em> or <em>Solid block</em>, or
-            lower <em>Background text opacity</em> so the background recedes.
-          </li>
-          <li>
-            <strong>It feels chaotic.</strong> Lower cuts per second and turn off the font mix, so every page shares one typeface.
-          </li>
-          <li>
-            <strong>It feels flat.</strong> Add a little zoom and a punch or shake transition on the cut.
-          </li>
-        </ul>
-      ),
-    },
-    {
-      h: 'Who uses it',
-      body: (
-        <p>
-          History and science channels use it to introduce a term before an explainer. Newsletter writers turn the week’s topic
-          into a teaser. Small businesses lock a product name or a sale date. Teachers open a lesson with the key concept. The
-          common thread is a single word that deserves a moment to itself – if your video has one, this effect gives it that
-          moment.
-        </p>
-      ),
-    },
-  ],
   'kinetic-typography-generator': [
     {
       h: 'Choosing colours that move well',
@@ -364,6 +318,38 @@ export const TOOL_MORE: Record<string, Section[]> = {
           with the cut sound off, so your music bed stays clean. Leave half a second of the held word at the end – the
           <em> Finish on the word</em> option does this – to give yourself a clean frame to cut from. For a 16:9 edit, export 16:9
           directly rather than cropping a vertical clip; the background reflows to fill the wider frame.
+        </p>
+      ),
+    },
+    {
+      h: 'Getting a smooth result',
+      body: (
+        <p>
+          Smoothness comes from consistency. Keep the focal word’s font and size fixed, choose one transition rather than
+          switching between several, and let the zoom move slowly – a gentle push-in feels cinematic, while a fast zoom draws
+          attention away from the word. If you export at 60 fps, the zoom and punch transitions look noticeably smoother on phones
+          with high-refresh screens; at 30 fps the file is smaller and the hard cuts look identical.
+        </p>
+      ),
+    },
+    {
+      h: 'Common questions about formats',
+      body: (
+        <p>
+          Exports are standard video files – MP4 with H.264 where your browser supports it, WebM otherwise – so they open in every
+          editing app and upload to every major platform. There is no transparent-background export: the background is part of the
+          effect. If you need the animation over your own footage, export it full-frame and use a blend mode such as Screen or
+          Multiply in your editor with a dark or light background style.
+        </p>
+      ),
+    },
+    {
+      h: 'Who it’s for',
+      body: (
+        <p>
+          Creators without motion-graphics software, marketers who need a quick branded opener, teachers who want a lesson title
+          that holds attention, and editors who would rather not hand-align a hundred text layers. Everything runs in the browser,
+          so it works on a school laptop or a locked-down work machine where installing software isn’t an option.
         </p>
       ),
     },
@@ -516,33 +502,22 @@ export const TOOL_MORE: Record<string, Section[]> = {
   ],
   'text-effect-for-reels': [
     {
-      h: 'Common mistakes on Reels',
+      h: 'Common mistakes',
       body: (
         <ul>
           <li>Placing the focal word low in the frame, where the caption and username cover it.</li>
           <li>Using a sentence so long that the background becomes unreadable mush at small sizes.</li>
           <li>Baking a commercial song into the file instead of adding licensed audio in the app.</li>
-          <li>Exporting a WebM, which Instagram may reject or re-encode poorly – export MP4 from Chrome, Edge or Safari.</li>
+          <li>Posting a WebM to Instagram, which it may reject or re-encode poorly – export MP4 from Chrome, Edge or Safari.</li>
           <li>Changing the look every post, which stops regular viewers from recognising your series at a glance.</li>
         </ul>
       ),
     },
     {
-      h: 'Recommended starting points',
+      h: 'What makes a hook work',
       body: (
         <p>
-          For lifestyle and personal content, Aesthetic and Social captions feel native to the feed. For business and education,
-          Minimal and Finance keep the message calm and credible. For entertainment and commentary, Meme and Breaking news add
-          energy. Whichever you choose, export at 9:16 and 1080p, keep the clip under six seconds, and choose a cut rate you can
-          still follow when the video is muted.
-        </p>
-      ),
-    },
-    {
-      h: 'What makes a Reel hook work',
-      body: (
-        <p>
-          Reels autoplay on a feed where the next video is one swipe away, so the first second decides whether a viewer stays. A
+          Both apps autoplay on a feed where the next video is one swipe away, so the first second decides whether a viewer stays. A
           text match cut works there because it asks nothing of the viewer: there is no sentence to read, only a word that refuses
           to move while everything else does. Pair it with a caption that finishes the thought, and the viewer has a reason to
           watch the next shot.
@@ -559,27 +534,6 @@ export const TOOL_MORE: Record<string, Section[]> = {
         </p>
       ),
     },
-    {
-      h: 'Making it part of a series',
-      body: (
-        <p>
-          Accounts that post regularly benefit from a consistent opener. Build one look, save it as a shareable link and reuse it
-          for every post in a series, changing only the line of text. After a few posts, regular viewers recognise the format
-          before they have read the word, which is exactly the kind of familiarity that earns a follow.
-        </p>
-      ),
-    },
-    {
-      h: 'Cover image tip',
-      body: (
-        <p>
-          Instagram lets you pick a frame as the Reel cover for your profile grid. Choose the final held frame – the focal word on
-          its own – so your grid shows a clean, readable title instead of a busy mid-cut frame.
-        </p>
-      ),
-    },
-  ],
-  'text-effect-for-shorts': [
     {
       h: 'Pacing for the Shorts feed',
       body: (
@@ -601,17 +555,6 @@ export const TOOL_MORE: Record<string, Section[]> = {
           second. After three seconds the clip finishes on the word alone, and the Short cuts to archive footage and a single line
           of narration: “Here’s who decided that.” The title repeats the word – “Why every city lost its trams” – and the
           description links to the full video. The match cut does one job: it names the subject in a way nobody scrolls past.
-        </p>
-      ),
-    },
-    {
-      h: 'Why match cuts suit Shorts',
-      body: (
-        <p>
-          Shorts are watched in a vertical feed alongside everything else on YouTube, and viewers arrive with less context than on
-          a channel page. A match cut gives them the topic in a single word before the first line of narration. It also loops
-          cleanly: if the clip ends on the held word and the video starts on the same word, the loop point is almost invisible,
-          which encourages a second watch.
         </p>
       ),
     },
@@ -647,70 +590,12 @@ export const TOOL_MORE: Record<string, Section[]> = {
         </p>
       ),
     },
-  ],
-  'text-animation-generator': [
     {
-      h: 'Common questions about formats',
+      h: 'Cover image tip',
       body: (
         <p>
-          Exports are standard video files – MP4 with H.264 where your browser supports it, WebM otherwise – so they open in every
-          editing app and upload to every major platform. There is no transparent-background export: the background is part of the
-          effect. If you need the animation over your own footage, export it full-frame and use a blend mode such as Screen or
-          Multiply in your editor with a dark or light background style.
-        </p>
-      ),
-    },
-    {
-      h: 'Getting a smooth result',
-      body: (
-        <p>
-          Smoothness comes from consistency. Keep the focal word’s font and size fixed, choose one transition rather than
-          switching between several, and let the zoom move slowly – a gentle push-in feels cinematic, while a fast zoom draws
-          attention away from the word. If you export at 60 fps, the zoom and punch transitions look noticeably smoother on phones
-          with high-refresh screens; at 30 fps the file is smaller and the hard cuts look identical.
-        </p>
-      ),
-    },
-    {
-      h: 'Animation styles, compared',
-      body: (
-        <ul>
-          <li>
-            <strong>Hard cut:</strong> instant change. Clean and readable; best for serious or informational content.
-          </li>
-          <li>
-            <strong>Flash:</strong> a brief bright frame between pages. Energetic, but use sparingly for viewer comfort.
-          </li>
-          <li>
-            <strong>Punch:</strong> a quick scale bump on each cut. Adds impact without moving the word off its anchor.
-          </li>
-          <li>
-            <strong>Shake:</strong> a small jolt of the whole frame. Suits gaming, sport and memes.
-          </li>
-          <li>
-            <strong>Dip:</strong> the page fades towards the background colour while the word stays solid. Calmer; good for luxury
-            and drama.
-          </li>
-        </ul>
-      ),
-    },
-    {
-      h: 'From animation to finished post',
-      body: (
-        <p>
-          A text animation is rarely the whole video. Think of it as the title card: export it, drop it at the start of your edit,
-          and let the rest of the video deliver what the word promised. If you create on a phone, the <em>Share video</em> button
-          after export sends the file straight to your editing or posting app without a trip through your downloads folder.
-        </p>
-      ),
-    },
-    {
-      h: 'Who it’s for',
-      body: (
-        <p>
-          Creators without motion-graphics software, marketers who need a quick branded opener, teachers who want a lesson title
-          that holds attention, and editors who would rather not hand-align a hundred text layers. Everything runs in the browser,
-          so it works on a school laptop or a locked-down work machine where installing software isn’t an option.
+          Instagram lets you pick a frame as the Reel cover for your profile grid. Choose the final held frame – the focal word on
+          its own – so your grid shows a clean, readable title instead of a busy mid-cut frame.
         </p>
       ),
     },
@@ -797,5 +682,25 @@ export const HOME_TIPS: { h: string; p: ReactNode }[] = [
   {
     h: 'Repeat the word in your caption',
     p: 'Viewers watching muted and people using screen readers rely on your caption. Putting the focal word there also helps people find the post in search.',
+  },
+]
+
+/** Homepage help for a first attempt that doesn't look right yet. */
+export const HOME_FIXES: { h: string; p: ReactNode }[] = [
+  {
+    h: 'The background feels random',
+    p: 'Paste a longer passage of your own writing. Each cut is filled with your words before any filler copy.',
+  },
+  {
+    h: 'The word doesn’t stand out',
+    p: 'Switch the highlight to “Outline box” or “Solid block” in the Layout tab, or lower the background text opacity.',
+  },
+  {
+    h: 'The word runs off the edge',
+    p: 'Long words can outgrow a 9:16 frame. Reduce the size, or switch to a condensed font such as Anton or Bebas Neue.',
+  },
+  {
+    h: 'It feels chaotic, or flat',
+    p: 'Too chaotic: lower the cuts per second and turn off the font mix. Too flat: add a little zoom and a punch or shake.',
   },
 ]

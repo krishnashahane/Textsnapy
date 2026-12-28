@@ -18,29 +18,6 @@ export interface Demo {
 
 /** One demo per tool page. Captions state only settings the demo really uses; a test checks the numbers. */
 export const DEMOS: Record<string, Demo> = {
-  'text-match-cut-generator': {
-    title: 'One sentence, three styles',
-    intro: 'The same line and the same locked word. Only the style changes.',
-    text: 'The library kept every map, but only one of them showed the river.',
-    focus: 'river',
-    items: [
-      {
-        name: 'Newspaper',
-        caption: 'Columns and headlines, rebuilt on every cut.',
-        template: 'newspaper',
-      },
-      {
-        name: 'Cinematic',
-        caption: 'Blurred serif lines on a dark background.',
-        template: 'cinematic',
-      },
-      {
-        name: 'Minimal',
-        caption: 'Plain type with nothing competing for attention.',
-        template: 'minimal',
-      },
-    ],
-  },
   'kinetic-typography-generator': {
     title: 'The same cut, three kinds of motion',
     intro: 'All three run the Motivation style at 4 cuts per second. The transition is the only difference.',
@@ -109,7 +86,7 @@ export const DEMOS: Record<string, Demo> = {
   },
   'text-effect-for-reels': {
     title: 'Two looks in a vertical 9:16 frame',
-    intro: 'Both keep the word in the middle of the frame, away from Instagram’s caption and buttons.',
+    intro: 'Both keep the word in the middle of the frame, away from the app’s caption and buttons.',
     text: 'Three small changes made this tiny kitchen feel twice the size.',
     focus: 'kitchen',
     items: [
@@ -127,7 +104,11 @@ export const DEMOS: Record<string, Demo> = {
       },
     ],
   },
-  'text-effect-for-shorts': {
+}
+
+/** Demos placed inside an article section, under that section's own heading. */
+export const EXTRA_DEMOS: Record<string, Demo> = {
+  loop: {
     title: 'An ending that loops',
     intro: 'The Finance style with “Finish on the word” on, then off. Watch what happens as each clip restarts.',
     text: 'Most people check the price, but almost nobody checks the fees before they sign.',
@@ -147,7 +128,7 @@ export const DEMOS: Record<string, Demo> = {
       },
     ],
   },
-  'text-animation-generator': {
+  layouts: {
     title: 'Three layouts for one line',
     intro: 'The Cinematic style with each option from the Layout tab.',
     text: 'Every journey in this film begins at the same quiet station.',

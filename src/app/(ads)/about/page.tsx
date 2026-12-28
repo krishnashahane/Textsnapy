@@ -61,7 +61,7 @@ export default function AboutPage() {
         </li>
         <li>
           Tool pages for specific jobs, such as the <Link href="/newspaper-text-effect">newspaper text effect</Link> and{' '}
-          <Link href="/text-effect-for-shorts">text effects for Shorts</Link>.
+          <Link href="/text-effect-for-reels">text effects for Reels and Shorts</Link>.
         </li>
       </ul>
       <h2>How it’s built</h2>

@@ -5,7 +5,7 @@ import EditorLoader from '@/components/EditorLoader'
 import HeroStage from '@/components/HeroStage'
 import JsonLd from '@/components/JsonLd'
 import TemplateGrid from '@/components/TemplateGrid'
-import { HOME_TIPS } from '@/content/more'
+import { HOME_FIXES, HOME_TIPS } from '@/content/more'
 import { TOOLS } from '@/content/tools'
 import { pageMeta } from '@/lib/meta'
 import { appSchema, organizationSchema, websiteSchema } from '@/lib/schema'
@@ -201,6 +201,26 @@ export default function Home() {
               Your latest design is saved locally so a refresh never loses work. <Link href="/privacy">How we handle data</Link>.
             </p>
           </div>
+        </div>
+      </section>
+
+      <section className="section section--rule" aria-labelledby="hand-h">
+        <div className="container split">
+          <div>
+            <h2 id="hand-h">Not right yet? Quick fixes</h2>
+            <p className="muted">
+              In a timeline editor, ten seconds at ten cuts per second means a hundred text layers, all lined up by hand. Here the
+              word is measured and anchored for you, so trying another font or pace takes a second.
+            </p>
+          </div>
+          <dl className="uses">
+            {HOME_FIXES.map((f) => (
+              <div key={f.h}>
+                <dt>{f.h}</dt>
+                <dd>{f.p}</dd>
+              </div>
+            ))}
+          </dl>
         </div>
       </section>
 

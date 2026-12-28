@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { QA } from '@/components/Faq'
+import ToolDemo from '@/components/ToolDemo'
+import { EXTRA_DEMOS } from './demos'
 
 export interface Tool {
   slug: string
@@ -16,123 +18,12 @@ export interface Tool {
 
 export const TOOLS: Tool[] = [
   {
-    slug: 'text-match-cut-generator',
-    short: 'Text match cut generator',
-    title: 'Text Match Cut Generator',
-    metaTitle: 'Text Match Cut Generator – Free, No Sign-up',
-    description:
-      'Make a text match-cut video in your browser: type a line, lock one word in place and export an HD MP4. Free, no watermark lock-in, nothing uploaded.',
-    template: 'newspaper',
-    lede: 'Type a sentence, choose the word that should stay perfectly still, and TextSnapy rebuilds everything around it several times a second. Export a ready-to-post MP4 in under a minute.',
-    sections: [
-      {
-        h: 'What this generator actually does',
-        body: (
-          <>
-            <p>
-              A text match cut is a rapid sequence of frames – pages, headlines, captions – where one word sits in exactly the
-              same place on every frame. Everything else changes. Because your eye locks onto the only thing that doesn’t move,
-              that word lands with far more weight than it would as a plain caption.
-            </p>
-            <p>
-              Doing this by hand in a video editor means building dozens of text layers and nudging each one until the focal word
-              lines up to the pixel. This generator does the alignment for you: it measures the focal word in the chosen font,
-              pins its centre to a fixed anchor point, and flows surrounding words out to the left and right of it on every cut.
-            </p>
-          </>
-        ),
-      },
-      {
-        h: 'How to make one in four steps',
-        body: (
-          <ol>
-            <li>
-              <strong>Write your line.</strong> Paste a quote, hook or script line. Your own words are used to fill the
-              background, so the video stays on-topic.
-            </li>
-            <li>
-              <strong>Lock the focal word.</strong> TextSnapy suggests one automatically (it skips filler words and favours names,
-              numbers and the payoff at the end of a sentence). Tap any other word to change it, or shift-click for a short
-              phrase.
-            </li>
-            <li>
-              <strong>Pick a style.</strong> Fifteen starting points cover documentary, news, finance, sports, luxury and more.
-              Every setting stays editable.
-            </li>
-            <li>
-              <strong>Export.</strong> Choose 720p or 1080p, 30 or 60 fps, and download an MP4 (or WebM in browsers that can’t
-              encode MP4).
-            </li>
-          </ol>
-        ),
-      },
-      {
-        h: 'Choosing a good focal word',
-        body: (
-          <>
-            <p>
-              The effect works best when the focal word is the one idea you want viewers to remember. A few patterns that reliably
-              work:
-            </p>
-            <ul>
-              <li>
-                <strong>The noun that names the topic</strong> – “treaty”, “inflation”, “Aurora”.
-              </li>
-              <li>
-                <strong>A number</strong> – “$40k”, “3am”, “1969”. Digits are visually distinct from the words around them.
-              </li>
-              <li>
-                <strong>An emotional payoff</strong> – “betrayal”, “free”, “finally”. Put it near the end of your sentence and it
-                works as a hook and a punchline at once.
-              </li>
-            </ul>
-            <p>
-              Avoid very long words in vertical video: at large sizes they can run into the edges of a 9:16 frame. If that
-              happens, reduce <em>Size</em> in the Type tab or switch to a condensed font such as Anton or Bebas Neue.
-            </p>
-          </>
-        ),
-      },
-      {
-        h: 'Settings that matter most',
-        body: (
-          <>
-            <p>
-              <strong>Cuts per second</strong> sets the rhythm. Around 4–6 feels deliberate and readable; 8–12 feels urgent; above
-              12 the background becomes a blur of texture. <strong>Duration</strong> is usually best between 3 and 6 seconds for a
-              hook. <strong>Zoom</strong> slowly pushes in towards the focal word, which adds tension without moving it off its
-              anchor.
-            </p>
-            <p>
-              If you want to sync cuts to music, the <Link href="/kinetic-typography-generator">kinetic typography guide</Link>{' '}
-              has a simple tempo-to-cut-rate table.
-            </p>
-          </>
-        ),
-      },
-    ],
-    faq: [
-      {
-        q: 'Is the text match cut generator really free?',
-        a: 'Yes. There is no account, no trial and no export limit. The optional “made with textsnapy” credit can be switched off before exporting.',
-      },
-      {
-        q: 'Can I use my exports commercially?',
-        a: 'Yes – you own what you make. The fonts are open-licensed and the cut sounds are generated in your browser, so there are no third-party samples in the file. Make sure the words you type are yours to use.',
-      },
-      {
-        q: 'Why does my focal word stay in the same place even when I zoom?',
-        a: 'The zoom is anchored on the focal word’s centre point, so the camera pushes in around it rather than past it. That is what keeps the “match” intact.',
-      },
-    ],
-  },
-  {
     slug: 'kinetic-typography-generator',
-    short: 'Kinetic typography generator',
-    title: 'Kinetic Typography Generator',
-    metaTitle: 'Kinetic Typography Generator – Free Online',
+    short: 'Kinetic typography & text animation',
+    title: 'Kinetic Typography and Text Animation Generator',
+    metaTitle: 'Kinetic Typography & Text Animation Generator – Free',
     description:
-      'Create kinetic typography videos online. Rhythmic cuts, punch-ins and zoom that sync to music, rendered in your browser and exported as HD MP4.',
+      'Animate a line of text online with kinetic typography: rhythmic cuts, punch-ins and zoom timed to music, exported from your browser as an HD MP4.',
     template: 'motivation',
     lede: 'Kinetic typography is text that moves with intent – timed to a voice, a beat or an edit. This generator focuses on the fastest version of it: rhythmic cuts around a single anchored word.',
     sections: [
@@ -149,6 +40,48 @@ export const TOOLS: Tool[] = [
               TextSnapy doesn’t try to be a full motion-graphics suite. It does one kinetic technique – the match cut – very well,
               with enough motion controls (zoom, punch-in, shake, dip and flash) to make it feel designed rather than templated.
             </p>
+          </>
+        ),
+      },
+      {
+        h: 'What you can animate',
+        body: (
+          <p>
+            TextSnapy animates a single idea at a time: one line of text with one anchored word. That constraint is deliberate. It
+            means every control is relevant, the preview is instant, and you can go from a blank page to a finished clip in under
+            a minute. If you need multi-scene titles or character-by-character animation, a full editor like DaVinci Resolve or
+            After Effects is a better tool – and a TextSnapy clip still drops neatly into either.
+          </p>
+        ),
+      },
+      {
+        h: 'The controls, explained',
+        body: (
+          <>
+            <dl className="deflist">
+              <dt>Type</dt>
+              <dd>
+                Font, size, weight, letter spacing, line spacing and case. Mix fonts makes each background line use a different
+                typeface.
+              </dd>
+              <dt>Layout</dt>
+              <dd>
+                Page (full-bleed lines), Newspaper (columns and headlines) or Caption (a few words around the focal word), plus
+                highlight style and position.
+              </dd>
+              <dt>Colour</dt>
+              <dd>
+                Background treatment (solid, paper, vignette, film grain), four colours and optional colour cycling per cut.
+              </dd>
+              <dt>Motion</dt>
+              <dd>
+                Cuts per second, duration, zoom, motion speed, background blur, transition and an optional final hold on the word.
+              </dd>
+              <dt>Sound</dt>
+              <dd>Tick, click, typewriter or bass thump on each cut – synthesised in the browser, so it’s royalty-free.</dd>
+            </dl>
+            <p>The three layouts look very different, even with the same line and style:</p>
+            <ToolDemo embedded demo={EXTRA_DEMOS.layouts!} />
           </>
         ),
       },
@@ -242,6 +175,23 @@ export const TOOLS: Tool[] = [
           </p>
         ),
       },
+      {
+        h: 'Accessibility and comfort',
+        body: (
+          <>
+            <p>Fast-moving text can be uncomfortable for some viewers. A few habits make your animation easier on everyone:</p>
+            <ul>
+              <li>Keep high contrast between the focal word and its highlight.</li>
+              <li>Avoid flash transitions above three per second – the editor warns you when you get close.</li>
+              <li>Repeat the key message in your caption or description so it’s available as plain text to screen readers.</li>
+            </ul>
+            <p>
+              If your system is set to reduce motion, TextSnapy’s preview starts paused – you can still press play whenever you
+              like.
+            </p>
+          </>
+        ),
+      },
     ],
     faq: [
       {
@@ -255,6 +205,14 @@ export const TOOLS: Tool[] = [
       {
         q: 'What frame rate should I export?',
         a: '30 fps is the safe default for every platform. Choose 60 fps for cut rates of 11 or more, where 30 fps leaves only two or three frames per cut.',
+      },
+      {
+        q: 'Do I need to install anything?',
+        a: 'No. It runs in any current version of Chrome, Edge, Safari or Firefox on desktop or mobile.',
+      },
+      {
+        q: 'Why is export faster in some browsers?',
+        a: 'Browsers with the WebCodecs API (Chrome, Edge, recent Safari and Firefox) encode frames as fast as your device allows. Others fall back to real-time recording, so a five-second clip takes about five seconds.',
       },
     ],
   },
@@ -416,21 +374,21 @@ export const TOOLS: Tool[] = [
   },
   {
     slug: 'text-effect-for-reels',
-    short: 'Text effect for Reels',
-    title: 'Text Effect for Instagram Reels',
-    metaTitle: 'Text Effect for Instagram Reels – Free, HD',
+    short: 'Text effect for Reels & Shorts',
+    title: 'Text Effect for Reels and Shorts',
+    metaTitle: 'Text Effect for Instagram Reels & YouTube Shorts – Free',
     description:
-      'Make a scroll-stopping text effect for Instagram Reels. Vertical 1080×1920 MP4, safe-zone friendly positioning and styles built for the first second.',
+      'Make a vertical text effect for Instagram Reels and YouTube Shorts: a 1080×1920 MP4 that stays clear of on-screen buttons and loops cleanly.',
     template: 'social-captions',
-    lede: 'A vertical, 1080×1920 text match cut built to stop the scroll in the first second of a Reel – and to stay clear of Instagram’s on-screen buttons.',
+    lede: 'A vertical, 1080×1920 text match cut for the first second of a Reel or Short – placed clear of the on-screen buttons and built to loop.',
     sections: [
       {
         h: 'Format and length',
         body: (
           <p>
-            Reels are vertical. Export at <strong>9:16, 1080p</strong> and you get a 1080×1920 MP4, which Instagram accepts
-            without re-cropping. As an opener, keep the text effect short – three to five seconds – and cut straight into your
-            main clip, or use it as the whole Reel with a trending sound added inside Instagram.
+            Reels and Shorts are both vertical. Export at <strong>9:16, 1080p</strong> and you get a 1080×1920 file that both apps
+            accept without re-cropping. Three to six seconds is enough for an opener: cut straight from it into your main clip, or
+            use it as the whole post with a sound added in the app. For very fast cut rates, 60 fps keeps each cut crisp.
           </p>
         ),
       },
@@ -455,7 +413,7 @@ export const TOOLS: Tool[] = [
         ),
       },
       {
-        h: 'Styles that suit Reels',
+        h: 'Styles that suit vertical video',
         body: (
           <ul>
             <li>
@@ -470,16 +428,45 @@ export const TOOLS: Tool[] = [
             <li>
               <Link href="/create?t=meme">Meme</Link> – loud and fast for humour accounts.
             </li>
+            <li>
+              <Link href="/create?t=finance">Finance</Link> – lock the key term or number, such as “compound” or “40%”.
+            </li>
+            <li>
+              <Link href="/create?t=gaming">Gaming</Link> – a neon HUD look with shake transitions.
+            </li>
+            <li>
+              <Link href="/create?t=minimal">Minimal</Link> – a calmer, more credible tone for explainers.
+            </li>
           </ul>
+        ),
+      },
+      {
+        h: 'Hooks, intros and loops',
+        body: (
+          <>
+            <p>Reels and Shorts autoplay and loop, so the first frame and the last frame both matter. Two techniques help:</p>
+            <ul>
+              <li>
+                <strong>Finish on the word.</strong> With this setting on, the last beat holds the focal word alone. When the clip
+                loops back to the busy first frame, the word is already in place, so the loop feels intentional.
+              </li>
+              <li>
+                <strong>Use the same template for a series.</strong> Copy the shareable link once you’ve designed your look; open
+                it for each new episode and just change the text. Viewers start recognising your intro.
+              </li>
+            </ul>
+            <ToolDemo embedded demo={EXTRA_DEMOS.loop!} />
+          </>
         ),
       },
       {
         h: 'Uploading',
         body: (
           <p>
-            On a phone, use <em>Share video</em> after exporting to send the file straight to Instagram, or save it to your camera
-            roll first. On desktop, download the MP4 and upload it from instagram.com or Meta Business Suite. If your browser
-            produced a WebM file instead of MP4, re-export from Chrome, Edge or Safari – Instagram prefers MP4.
+            On a phone, use <em>Share video</em> after exporting to send the file straight to Instagram or YouTube, or save it to
+            your camera roll first. On desktop, download the MP4 and upload it from instagram.com or YouTube Studio. If your
+            browser produced a WebM file instead of MP4, re-export from Chrome, Edge or Safari – Instagram prefers MP4. YouTube
+            accepts either.
           </p>
         ),
       },
@@ -493,64 +480,6 @@ export const TOOLS: Tool[] = [
         q: 'Can I make a 1:1 version for the feed too?',
         a: 'Switch the format to 1:1 and export again. The focal word stays anchored; the layout reflows to fill the square.',
       },
-    ],
-  },
-  {
-    slug: 'text-effect-for-shorts',
-    short: 'Text effect for Shorts',
-    title: 'Text Effect for YouTube Shorts',
-    metaTitle: 'Text Effect for YouTube Shorts – Free, HD',
-    description:
-      'Create a text effect for YouTube Shorts: a vertical match-cut animation that loops cleanly, exports as 1080×1920 MP4 and works as an intro or a full Short.',
-    template: 'finance',
-    lede: 'Vertical match-cut text that works as a Shorts hook, a recurring series intro, or a complete Short on its own.',
-    sections: [
-      {
-        h: 'Hooks, intros and loops',
-        body: (
-          <>
-            <p>Shorts autoplay and loop, so the first frame and the last frame both matter. Two techniques help:</p>
-            <ul>
-              <li>
-                <strong>Finish on the word.</strong> With this setting on, the last beat holds the focal word alone. When the
-                Short loops back to the busy first frame, the word is already in place, so the loop feels intentional.
-              </li>
-              <li>
-                <strong>Use the same template for a series.</strong> Copy the shareable link once you’ve designed your look; open
-                it for each new episode and just change the text. Viewers start recognising your intro.
-              </li>
-            </ul>
-          </>
-        ),
-      },
-      {
-        h: 'Specs to export',
-        body: (
-          <p>
-            Choose 9:16 at 1080p. For very fast cut rates, 60 fps keeps each cut crisp. The MP4 uses the H.264 codec, which
-            YouTube processes quickly. Shorts can now be up to three minutes long, but a text-effect hook usually works best at
-            three to six seconds before you cut to the main content.
-          </p>
-        ),
-      },
-      {
-        h: 'Good fits for Shorts',
-        body: (
-          <ul>
-            <li>
-              <strong>Finance and business:</strong> lock the key term or number (“compound”, “40%”) in the Finance style.
-            </li>
-            <li>
-              <strong>Gaming:</strong> the Gaming style’s neon HUD look with shake transitions.
-            </li>
-            <li>
-              <strong>Explainers:</strong> Minimal or Documentary for a calmer, more credible tone.
-            </li>
-          </ul>
-        ),
-      },
-    ],
-    faq: [
       {
         q: 'Does YouTube accept WebM?',
         a: 'Yes, YouTube accepts WebM as well as MP4, so either export will upload. MP4 is still the safest choice if you also post the same file elsewhere.',
@@ -558,91 +487,6 @@ export const TOOLS: Tool[] = [
       {
         q: 'Can I add a voice-over?',
         a: 'Export with the cut sound off, then record your voice-over in the YouTube Shorts editor or any video app.',
-      },
-    ],
-  },
-  {
-    slug: 'text-animation-generator',
-    short: 'Text animation generator',
-    title: 'Text Animation Generator',
-    metaTitle: 'Text Animation Generator – Free Online, Exports MP4',
-    description:
-      'A free online text animation generator. Choose a style, animate a line of text with cuts, zoom and transitions, and export an HD MP4 – right in your browser.',
-    template: 'cinematic',
-    lede: 'Animate a line of text without learning a motion-graphics app. Fifteen styles, full control over type, colour and motion, and an HD export rendered on your own device.',
-    sections: [
-      {
-        h: 'What you can animate',
-        body: (
-          <p>
-            TextSnapy animates a single idea at a time: one line of text with one anchored word. That constraint is deliberate. It
-            means every control is relevant, the preview is instant, and you can go from a blank page to a finished clip in under
-            a minute. If you need multi-scene titles or character-by-character animation, a full editor like DaVinci Resolve or
-            After Effects is a better tool – and a TextSnapy clip still drops neatly into either.
-          </p>
-        ),
-      },
-      {
-        h: 'The controls, explained',
-        body: (
-          <dl className="deflist">
-            <dt>Type</dt>
-            <dd>
-              Font, size, weight, letter spacing, line spacing and case. Mix fonts makes each background line use a different
-              typeface.
-            </dd>
-            <dt>Layout</dt>
-            <dd>
-              Page (full-bleed lines), Newspaper (columns and headlines) or Caption (a few words around the focal word), plus
-              highlight style and position.
-            </dd>
-            <dt>Colour</dt>
-            <dd>Background treatment (solid, paper, vignette, film grain), four colours and optional colour cycling per cut.</dd>
-            <dt>Motion</dt>
-            <dd>
-              Cuts per second, duration, zoom, motion speed, background blur, transition and an optional final hold on the word.
-            </dd>
-            <dt>Sound</dt>
-            <dd>Tick, click, typewriter or bass thump on each cut – synthesised in the browser, so it’s royalty-free.</dd>
-          </dl>
-        ),
-      },
-      {
-        h: 'Accessibility and comfort',
-        body: (
-          <>
-            <p>Fast-moving text can be uncomfortable for some viewers. A few habits make your animation easier on everyone:</p>
-            <ul>
-              <li>Keep high contrast between the focal word and its highlight.</li>
-              <li>Avoid flash transitions above three per second – the editor warns you when you get close.</li>
-              <li>Repeat the key message in your caption or description so it’s available as plain text to screen readers.</li>
-            </ul>
-            <p>
-              If your system is set to reduce motion, TextSnapy’s preview starts paused – you can still press play whenever you
-              like.
-            </p>
-          </>
-        ),
-      },
-      {
-        h: 'Privacy by design',
-        body: (
-          <p>
-            Your text is rendered to a canvas and encoded into video by your browser. Nothing you type is sent to a server, and
-            your latest design is saved only in your browser’s local storage. See the <Link href="/privacy">privacy policy</Link>{' '}
-            for details.
-          </p>
-        ),
-      },
-    ],
-    faq: [
-      {
-        q: 'Do I need to install anything?',
-        a: 'No. It runs in any current version of Chrome, Edge, Safari or Firefox on desktop or mobile.',
-      },
-      {
-        q: 'Why is export faster in some browsers?',
-        a: 'Browsers with the WebCodecs API (Chrome, Edge, recent Safari and Firefox) encode frames as fast as your device allows. Others fall back to real-time recording, so a five-second clip takes about five seconds.',
       },
     ],
   },
