@@ -21,6 +21,7 @@ export default function TemplatePoster({ template, text, focus, overrides, autop
   const ref = useRef<HTMLCanvasElement>(null)
   const [hover, setHover] = useState(false)
   const [visible, setVisible] = useState(false)
+  const [idle, setIdle] = useState(false)
 
   useEffect(() => {
     const el = ref.current
@@ -30,12 +31,30 @@ export default function TemplatePoster({ template, text, focus, overrides, autop
     return () => io.disconnect()
   }, [])
 
+  // Once the page has settled, draw a still for posters further down too, so none is ever an empty box.
+  useEffect(() => {
+    const ready = () => setIdle(true)
+    let handle = 0
+    const queue = () => {
+      if ('requestIdleCallback' in window) handle = window.requestIdleCallback(ready, { timeout: 3000 })
+      else handle = globalThis.setTimeout(ready, 600) as unknown as number
+    }
+    if (document.readyState === 'complete') queue()
+    else window.addEventListener('load', queue, { once: true })
+    return () => {
+      window.removeEventListener('load', queue)
+      if ('cancelIdleCallback' in window) window.cancelIdleCallback(handle)
+      else globalThis.clearTimeout(handle)
+    }
+  }, [])
+
+  const draw = visible || idle
   const reduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
   const animate = visible && (hover || autoplay) && !reduced
 
   useEffect(() => {
     const el = ref.current
-    if (!el || !visible) return
+    if (!el || !draw) return
     const base = templateSettings(template, text && focus ? { text, focus } : undefined)
     const s: Settings = { ...base, ...overrides, aspect: overrides?.aspect ?? '9:16', credit: false }
     const r = new Renderer(el, resolveFont)
@@ -59,7 +78,7 @@ export default function TemplatePoster({ template, text, focus, overrides, autop
       live = false
       cancelAnimationFrame(raf)
     }
-  }, [template, text, focus, overrides, visible, animate])
+  }, [template, text, focus, overrides, draw, animate])
 
   return (
     <canvas
