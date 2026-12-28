@@ -1,4 +1,3 @@
-import Link from 'next/link'
 import type { QA } from '@/components/Faq'
 
 /** Plain-text answers (also used for FAQPage structured data). */
@@ -58,18 +57,3 @@ export const FAQ: { q: string; a: string }[] = [
 ]
 
 export const FAQ_ITEMS: QA[] = FAQ.map(({ q, a }) => ({ q, a: <p>{a}</p> }))
-
-export const HOME_FAQ: QA[] = [
-  ...FAQ_ITEMS.slice(0, 1),
-  ...FAQ_ITEMS.slice(2, 7),
-  {
-    q: 'Where can I learn more?',
-    a: (
-      <p>
-        Start with <Link href="/guides/what-is-a-text-match-cut">what a text match cut is</Link>, then follow the{' '}
-        <Link href="/guides/how-to-make-a-text-match-cut">step-by-step tutorial</Link>. The full <Link href="/faq">FAQ</Link> covers
-        formats, privacy and licensing.
-      </p>
-    ),
-  },
-]

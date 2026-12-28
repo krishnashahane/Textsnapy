@@ -2,11 +2,9 @@ import AdSenseLoader from '@/components/AdSenseLoader'
 import Link from 'next/link'
 import CtaBand from '@/components/CtaBand'
 import EditorLoader from '@/components/EditorLoader'
-import Faq from '@/components/Faq'
 import HeroStage from '@/components/HeroStage'
 import JsonLd from '@/components/JsonLd'
 import TemplateGrid from '@/components/TemplateGrid'
-import { HOME_FAQ } from '@/content/faq'
 import { HOME_TIPS } from '@/content/more'
 import { TOOLS } from '@/content/tools'
 import { pageMeta } from '@/lib/meta'
@@ -226,8 +224,12 @@ export default function Home() {
 
       <section className="section section--rule" aria-labelledby="faq-h">
         <div className="container narrow">
-          <h2 id="faq-h">Common questions</h2>
-          <Faq items={HOME_FAQ} />
+          <h2 id="faq-h">Before you start</h2>
+          <p>
+            Clips run from 2 to 15 seconds, and you can switch off the small credit in the corner before you export. The{' '}
+            <Link href="/faq">FAQ</Link> covers file formats, phones, commercial use and music. If something isn’t working, use the{' '}
+            <Link href="/contact">contact page</Link>.
+          </p>
         </div>
       </section>
 

@@ -14,7 +14,7 @@ const ad = (updated: string): PageInfo => ({ updated, ads: true })
 const noAds = (updated: string): PageInfo => ({ updated, ads: false })
 
 export const PAGES: Readonly<Record<string, PageInfo>> = {
-  '/': ad('2026-12-23'),
+  '/': ad('2026-12-28'),
   '/create': noAds('2026-12-15'),
   '/templates': ad('2026-12-23'),
   '/examples': ad('2026-12-23'),
